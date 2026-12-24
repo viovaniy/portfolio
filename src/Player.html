@@ -40,28 +40,32 @@ class Player extends Component {
     this.off = []; this.held = false;
     v.muted = true; v.loop = true; v.playsInline = true;
     this.calm = window.matchMedia('(prefers-reduced-motion: reduce)'); this.held = this.calm.matches;
-    this.setState({ up: this.held, canFull: !!(document.fullscreenEnabled || v.webkitEnterFullscreen) });
-    on(v, 'play', () => { this.setState({ on: true }); this.tick(); }); on(v, 'pause', () => { if (!this.drag) this.setState({ on: false }); if (this.held) this.show(); });
+    this.touchy = !window.matchMedia('(hover: hover)').matches;
+    this.setState({ up: this.held || this.touchy, canFull: !!(document.fullscreenEnabled || v.webkitEnterFullscreen) });
+    on(v, 'play', () => { this.setState({ on: true }); this.tick(); }); on(v, 'pause', () => { if (!this.drag) this.setState({ on: false }); if (this.held || this.touchy) this.show(); });
     on(v, 'loadedmetadata', this.ready); on(v, 'timeupdate', () => this.paint()); on(v, 'seeked', () => { if (this.next != null) { const t = this.next; this.next = null; v.currentTime = t; } });
-    on(r, 'pointermove', (e) => { if (e.pointerType === 'mouse') this.show(); }); on(r, 'pointerleave', (e) => { if (e.pointerType === 'mouse') this.hide(); });
+    // ролик играет, пока на нём курсор; на телефоне запускается касанием
+    on(r, 'pointerenter', (e) => { if (e.pointerType !== 'mouse') return; this.over = true; this.came = performance.now(); if (!this.calm.matches && !this.drag && v.paused) this.start(); });
+    on(r, 'pointermove', (e) => { if (e.pointerType === 'mouse') this.show(); }); on(r, 'pointerleave', (e) => { if (e.pointerType !== 'mouse') return; this.over = false; if (!this.drag) this.rested(); });
     on(r, 'focusin', (e) => { if (e.target.matches(':focus-visible')) this.show(); }); on(r, 'focusout', (e) => { if (!r.contains(e.relatedTarget)) this.hide(); });
-    on(v, 'pointerup', (e) => { if (e.pointerType !== 'mouse' && !this.state.up) this.show(); else this.toggle(); });
+    on(v, 'pointerup', (e) => { if (e.pointerType !== 'mouse' && !this.state.up) this.show(); else if (e.pointerType !== 'mouse' || v.paused || performance.now() - this.came > 350) this.toggle(); });
     on(r, 'click', (e) => { const b = e.target.closest('[data-do]'); if (b) { this.show(); this[b.dataset.do](); } });
     on(r, 'keydown', this.keys); on(document, 'fullscreenchange', () => this.setState({ full: document.fullscreenElement === r }));
     // пока тянут ползунок, видео стоит, а потом продолжает с нового места
     on(this.bar, 'pointerdown', () => { this.drag = true; this.was = !v.paused; v.pause(); });
-    on(window, 'pointerup', () => { if (!this.drag) return; this.drag = false; if (this.was) v.play(); else this.setState({ on: false }); this.show(); });
+    on(window, 'pointerup', (e) => { if (!this.drag) return; this.drag = false; if (e.pointerType === 'mouse' && !this.over) return this.rested(); if (this.was) this.start(); else this.setState({ on: false }); this.show(); });
     on(this.bar, 'input', () => { this.go(Number(this.bar.value)); });
-    this.seen = new IntersectionObserver(([e]) => { this.near = e.isIntersecting; if (!this.near) { this.away = !v.paused; v.pause(); } else if (!this.held && !this.drag) this.start(); }, { threshold: 0.25 }); this.seen.observe(r);
+    this.seen = new IntersectionObserver(([e]) => { this.near = e.isIntersecting; if (this.near) v.preload = 'auto'; else v.pause(); }, { threshold: 0.25 }); this.seen.observe(r);
     if (v.readyState) this.ready();
   }
   componentWillUnmount() { this.off.forEach((f) => f()); this.seen.disconnect(); cancelAnimationFrame(this.raf); clearTimeout(this.rest); if (this.url) URL.revokeObjectURL(this.url); }
+  rested() { this.held = this.calm.matches; this.v.pause(); if (!this.held) this.setState({ on: false }); this.hide(); }
   start() { const p = this.v.play(); if (p) p.catch(() => {}); }
   ready = async () => {
     const v = this.v, s = v.seekable; this.bar.max = v.duration; this.paint();
     // если сервер не умеет отдавать кусками, перемотка работает только по скачанному файлу
     if (this.url || (s.length && s.end(s.length - 1) > 0)) return;
-    try { const f = await (await fetch(v.currentSrc)).blob(), t = v.currentTime; this.url = URL.createObjectURL(f); v.src = this.url; v.currentTime = t; if (!this.held && this.near) this.start(); } catch (e) {}
+    try { const f = await (await fetch(v.currentSrc)).blob(), t = v.currentTime; this.url = URL.createObjectURL(f); v.src = this.url; v.currentTime = t; if (this.over) this.start(); } catch (e) {}
   };
   play() { this.toggle(); }
   toggle() { const v = this.v; this.held = !v.paused; if (v.paused) this.start(); else v.pause(); }
