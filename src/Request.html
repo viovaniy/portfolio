@@ -1,0 +1,83 @@
+<style>
+body{margin:0;background:#fff}
+a{color:#1d1d1f}
+
+/* feel: soft */:root{--press:.98;--fast:.14s;--base:.24s;--up:.517s;--out:linear(0, 0.0079 1.61%, 0.0288 3.23%, 0.0596 4.84%, 0.0974 6.45%, 0.186 9.68%, 0.4219 17.74%, 0.5073 20.97%, 0.584 24.19%, 0.6516 27.42%, 0.71 30.65%, 0.7822 35.48%, 0.838 40.32%, 0.8806 45.16%, 0.9213 51.61%, 0.9487 58.06%, 0.9734 67.74%, 0.9892 80.65%, 0.9969 98.39%, 1)}
+.card{transition:transform var(--up) var(--out)}.card:active{transform:scale(.99);transition-duration:var(--fast)}
+a:hover{color:#6e6e73}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid #1d1d1f;outline-offset:3px}
+body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;font-optical-sizing:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:50px;padding:0 26px;border:0;border-radius:25px;font:inherit;font-size:17px;line-height:1.2;font-weight:500;letter-spacing:-.01em;text-decoration:none;white-space:nowrap;cursor:pointer;transition:transform var(--up) var(--out),background-color var(--fast)}
+.btn.ink,.btn.ink:hover{color:#fff}.btn.ink{background:#1d1d1f}.btn.soft,.btn.soft:hover{color:#1d1d1f}.btn.soft{background:#f0f0f2}
+@media(hover:hover){.btn.ink:hover{background:#3a3a3d}.btn.soft:hover{background:#e6e6e9}}
+.btn,.chip{touch-action:manipulation;-webkit-tap-highlight-color:transparent}.chip{transition:transform var(--up) var(--out),background-color var(--fast),color var(--fast)}.btn:active,.chip:active{transform:scale(var(--press));transition-duration:var(--fast)}
+@media(prefers-reduced-motion:reduce){.btn:active,.chip:active,.card:active{transform:none;opacity:.7}}
+.bar{position:sticky;top:0;z-index:20;height:64px}
+.bi{position:relative;max-width:1240px;height:100%;margin:0 auto;padding:0 20px;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.gl{position:absolute;inset:0;pointer-events:none;opacity:0;background:rgba(255,255,255,.82);-webkit-backdrop-filter:blur(20px) saturate(1.8);backdrop-filter:blur(20px) saturate(1.8);box-shadow:inset 0 -1px rgba(29,29,31,.14);transition:opacity .24s cubic-bezier(.22,1,.36,1)}.bar.on .gl{opacity:1}
+.lg{position:relative;display:flex;align-items:center;min-height:44px;font-size:19px;font-weight:600;letter-spacing:-.02em;text-decoration:none;white-space:pre}.lg i{font-style:normal;display:inline-block;text-align:center}.lg i.x{color:#c8323a}
+.nv{position:relative;display:flex;gap:28px}.nv a{display:flex;align-items:center;min-height:44px;text-decoration:none;white-space:nowrap;-webkit-tap-highlight-color:transparent;transition:color .14s}
+.nv a.cur{color:#c8323a}@media(hover:hover){.nv a:not(.cur):hover{color:#6e6e73}}
+.nv u{position:absolute;left:0;bottom:7px;width:var(--w,0px);height:2px;background:#c8323a;transform:translateX(var(--x,0px)) scaleX(var(--s,0));transition:transform .34s cubic-bezier(.22,1,.36,1),width .34s cubic-bezier(.22,1,.36,1)}
+@media(max-width:620px){.bar{height:56px}.bi{gap:10px}.lg{font-size:17px}.nv{gap:15px;font-size:15px}}
+@media(prefers-reduced-motion:reduce){.gl,.nv a,.nv u{transition:none}}
+@media(prefers-reduced-transparency:reduce){.gl{background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none}}
+</style>
+<template>
+<div style="font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', Inter, 'Helvetica Neue', Arial, sans-serif; font-size: 17px; line-height: 1.5; color: #1d1d1f; background: #fff; overflow-x: clip"><header ref="{{ barRef }}" class="bar" data-now="request"><div class="gl"></div><div class="bi">
+<a class="lg" href="/" aria-label="viovaniy, home">viovaniy</a>
+<nav class="nv" aria-label="Main"><a href="/#work" data-go="work">Work</a><a href="/#how" data-go="how">Process</a><a href="https://whop.com/viovaniy/">Presets</a><a href="/request" data-go="request">Contact</a><u></u></nav>
+</div></header><main style="max-width: 1240px; margin: 0 auto; padding-left: 20px; padding-right: 20px; box-sizing: border-box; padding-top: 40px; padding-bottom: 40px"><dc-import name="Form" demo="{{ demo }}"></dc-import></main>
+<footer style="max-width: 1240px; margin: 0 auto; padding-left: 20px; padding-right: 20px; box-sizing: border-box; padding-top: 24px; padding-bottom: 32px; display: flex; flex-wrap: wrap; justify-content: space-between; column-gap: 24px; color: #6e6e73">
+<span style="padding: 10px 0">Viovaniy</span>
+<span style="display: flex; gap: 24px"><a href="https://t.me/designmevova" style="text-decoration: none; padding: 10px 0">Telegram</a><a href="https://www.instagram.com/viovaniy/" style="text-decoration: none; padding: 10px 0">Instagram</a><a href="https://whop.com/viovaniy/" style="text-decoration: none; padding: 10px 0">Whop</a></span>
+</footer>
+</div>
+</template>
+<script>
+class Request extends Component {
+  barRef = (el) => { this.bar = el; };
+  startBar() {
+    const bar = this.bar, page = bar.parentElement, nav = bar.querySelector('.nv'), logo = bar.querySelector('.lg'), line = nav.querySelector('u'), word = 'viovaniy', signs = '.:-ivnoyaVNAOM@';
+    const links = [...nav.querySelectorAll('[data-go]')], parts = links.map((a) => [a, page.querySelector('#' + a.dataset.go)]).filter((p) => p[1]), calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let now = null, timer = 0, held = null;
+    // буквы имени на миг рассыпаются в символы, как голова на первом экране
+    const spell = () => {
+      if (calm.matches) return;
+      if (!logo.children.length) { const r = document.createRange(), t = logo.firstChild, w = [...word].map((_, i) => { r.setStart(t, i); r.setEnd(t, i + 1); return r.getBoundingClientRect().width * logo.offsetWidth / (logo.getBoundingClientRect().width || 1); }); logo.replaceChildren(...[...word].map((c, i) => { const s = document.createElement('i'); s.textContent = c; s.style.width = w[i] + 'px'; return s; })); }
+      let f = 0; clearInterval(timer);
+      timer = setInterval(() => { f++; [...logo.children].forEach((s, i) => { const x = f > i * 0.7 && f < i * 0.7 + 4; s.textContent = x ? signs[Math.floor(Math.random() * signs.length)] : word[i]; s.className = x ? 'x' : ''; }); if (f > 11) clearInterval(timer); }, 55);
+    };
+    const mark = (a, quiet) => {
+      if (a === now) return;
+      const fresh = !now; now = a; links.forEach((l) => { l.classList.toggle('cur', l === a); if (l === a) l.setAttribute('aria-current', parts.length ? 'location' : 'page'); else l.removeAttribute('aria-current'); });
+      if (a) { if (fresh) line.style.transition = 'none'; line.style.setProperty('--x', a.offsetLeft + 'px'); line.style.setProperty('--w', a.offsetWidth + 'px'); if (fresh) { line.offsetWidth; line.style.transition = ''; } }
+      line.style.setProperty('--s', a ? 1 : 0); if (!quiet) spell();
+    };
+    const read = () => {
+      const top = page.getBoundingClientRect().top; bar.classList.toggle('on', top < -8);
+      if (!parts.length) return;
+      if (held) return mark(held);
+      const edge = Math.min(window.innerHeight * 0.3, 240); let a = null; if (top < -8) for (const [l, s] of parts) if (s.getBoundingClientRect().top < edge) a = l;
+      if (a && page.getBoundingClientRect().bottom <= window.innerHeight + 4) a = parts[parts.length - 1][0];
+      mark(a);
+    };
+    const go = (e) => {
+      const a = e.target.closest('a'); if (!a || e.metaKey || e.ctrlKey || e.shiftKey || !parts.length) return;
+      const s = a === logo ? page : (parts.find((p) => p[0] === a) || [])[1]; if (!s) return;
+      e.preventDefault(); held = a === logo ? null : a; if (held) mark(held); s.scrollIntoView({ behavior: calm.matches ? 'auto' : 'smooth', block: 'start' });
+    };
+    // после нажатия выбранный раздел держится, пока человек сам не начнёт прокручивать
+    const free = () => { held = null; }, moves = ['wheel', 'touchmove', 'keydown', 'pointerdown'];
+    moves.forEach((k) => document.addEventListener(k, free, { capture: true, passive: true }));
+    const place = () => { const a = now; if (!a) return; line.style.setProperty('--x', a.offsetLeft + 'px'); line.style.setProperty('--w', a.offsetWidth + 'px'); };
+    const watch = new ResizeObserver(() => { place(); read(); }); watch.observe(nav);
+    document.addEventListener('scroll', read, { capture: true, passive: true }); bar.addEventListener('click', go); logo.addEventListener('pointerenter', spell);
+    if (!parts.length) mark(links.find((l) => l.dataset.go === bar.dataset.now), true); read();
+    this.stopBar = () => { clearInterval(timer); watch.disconnect(); document.removeEventListener('scroll', read, { capture: true }); moves.forEach((k) => document.removeEventListener(k, free, { capture: true })); };
+  }
+  componentDidMount() { this.startBar(); }
+  componentWillUnmount() { this.stopBar(); }
+  renderVals() { return { barRef: this.barRef, demo: Number(this.props?.demo) || 0 }; }
+}
+</script>

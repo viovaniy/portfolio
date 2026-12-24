@@ -23,7 +23,7 @@ function readRaw(req) {
   });
 }
 
-const LIMITS = { name: 120, contact: 200, project: 4000, budget: 120, timeline: 120 };
+const LIMITS = { name: 120, contact: 200, kind: 120, project: 4000, budget: 120, timeline: 120 };
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const clip = (s, n) => String(s || '').trim().slice(0, n);
 const hash = s => crypto.createHash('sha256').update(String(s)).digest('hex').slice(0, 16);
@@ -147,7 +147,7 @@ module.exports = async (req, res) => {
 
   const f = {};
   for (const key of Object.keys(LIMITS)) f[key] = clip(body[key], LIMITS[key]);
-  if (Object.keys(LIMITS).some(key => !f[key])) { await dropBlobs(body.blobs); return res.status(400).json({ success: false, message: 'Please fill in every field' }); }
+  if (!f.name || !f.contact || !(f.project || f.kind)) { await dropBlobs(body.blobs); return res.status(400).json({ success: false, message: 'Please add a name, a contact and a few words about the project' }); }
 
   // References uploaded by the browser straight to Vercel Blob (any size up to 50 MB each).
   const blobs = blobList(body.blobs);
@@ -213,10 +213,11 @@ module.exports = async (req, res) => {
     '',
     `<b>Name:</b> ${esc(f.name)}`,
     `<b>Contact:</b> ${esc(f.contact)}`,
+    ...(f.kind ? [`<b>Needs:</b> ${esc(f.kind)}`] : []),
     `<b>Budget:</b> ${esc(f.budget || 'To be discussed')}`,
     `<b>Timeline:</b> ${esc(f.timeline || 'Flexible')}`,
     '',
-    `<b>Project:</b>\n${esc(f.project)}`,
+    `<b>Project:</b>\n${esc(f.project || '—')}`,
     ...(refs ? ['', `📎 <b>${refs} reference${refs === 1 ? '' : 's'}</b> attached`] : []),
     ...callLines,
     '',
@@ -226,12 +227,12 @@ module.exports = async (req, res) => {
     `🗣 Language: ${esc(languages || '—')}`,
     `📱 ${esc(deviceOf(ua))}${v.screen ? ` · screen ${esc(plain(v.screen, 20))}` : ''}`,
     `🌐 IP <code>${esc(ip)}</code>${network ? ` · ${esc(network)}` : ''}${ipNote}`,
-    `💻 ${deviceNote}`,
+    ...(device ? [`💻 ${deviceNote}`] : []),
     '',
     '<b>Visit</b>',
     `🔗 Came from: ${esc(source)}${firstSource && firstSource !== source ? ` (first time: ${esc(firstSource)})` : ''}`,
-    `👀 Visit ${visits === 1 ? '1 (first)' : `${visits}`}${firstVisit && visits > 1 ? ` · first seen ${firstVisit}` : ''}`,
-    `📖 Viewed: ${esc(seen.join(', ') || '—')}`,
+    ...(v.visits ? [`👀 Visit ${visits === 1 ? '1 (first)' : `${visits}`}${firstVisit && visits > 1 ? ` · first seen ${firstVisit}` : ''}`] : []),
+    ...(seen.length ? [`📖 Viewed: ${esc(seen.join(', '))}`] : []),
     `⏱ On site ${duration(v.onSite)} · filled the brief in ${filling ? duration(filling) : '—'}${suspicious ? '  ⚠️ <i>very fast, could be spam</i>' : ''}`
   ].join('\n');
 

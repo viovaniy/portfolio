@@ -1,0 +1,249 @@
+<style>
+body{margin:0;background:#fff}
+a{color:#1d1d1f}
+
+/* feel: soft */:root{--press:.98;--fast:.14s;--base:.24s;--up:.517s;--out:linear(0, 0.0079 1.61%, 0.0288 3.23%, 0.0596 4.84%, 0.0974 6.45%, 0.186 9.68%, 0.4219 17.74%, 0.5073 20.97%, 0.584 24.19%, 0.6516 27.42%, 0.71 30.65%, 0.7822 35.48%, 0.838 40.32%, 0.8806 45.16%, 0.9213 51.61%, 0.9487 58.06%, 0.9734 67.74%, 0.9892 80.65%, 0.9969 98.39%, 1)}
+.card{transition:transform var(--up) var(--out)}.card:active{transform:scale(.99);transition-duration:var(--fast)}
+a:hover{color:#6e6e73}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid #1d1d1f;outline-offset:3px}
+body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;font-optical-sizing:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:50px;padding:0 26px;border:0;border-radius:12px;font:inherit;font-size:17px;line-height:1.2;font-weight:500;letter-spacing:-.01em;text-decoration:none;white-space:nowrap;cursor:pointer;transition:transform var(--up) var(--out),background-color var(--fast)}
+.btn.ink,.btn.ink:hover{color:#fff}.btn.ink{background:#1d1d1f}.btn.soft,.btn.soft:hover{color:#1d1d1f}.btn.soft{background:#f0f0f2}
+@media(hover:hover){.btn.ink:hover{background:#3a3a3d}.btn.soft:hover{background:#e6e6e9}}
+.btn,.chip{touch-action:manipulation;-webkit-tap-highlight-color:transparent}.chip{transition:transform var(--up) var(--out),background-color var(--fast),color var(--fast)}.btn:active,.chip:active{transform:scale(var(--press));transition-duration:var(--fast)}
+@media(prefers-reduced-motion:reduce){.btn:active,.chip:active,.card:active{transform:none;opacity:.7}}
+html{scroll-behavior:smooth}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.glow{--ax:22%;--ay:20%;--bx:78%;--by:85%;--cx:55%;--cy:40%;--dx:96%;--dy:10%;padding-bottom:.1em;color:#c8323a;-webkit-text-fill-color:transparent;-webkit-background-clip:text;background-clip:text;background-image:radial-gradient(ellipse 24% 75% at var(--ax) var(--ay),#ffb9a8,rgba(255,150,150,.72) 38%,rgba(255,120,135,.26) 70%,rgba(255,110,130,0)),radial-gradient(ellipse 34% 105% at var(--bx) var(--by),#ff7d97,rgba(250,95,125,.68) 42%,rgba(245,85,115,.2) 74%,rgba(240,80,110,0)),radial-gradient(ellipse 30% 95% at var(--cx) var(--cy),#8d1024,rgba(150,20,42,.7) 40%,rgba(165,28,48,.2) 74%,rgba(170,30,50,0)),radial-gradient(ellipse 36% 110% at var(--dx) var(--dy),#f0525a,rgba(235,75,85,0)),linear-gradient(#cf2f3d,#cf2f3d)}
+.works{display:flex;flex-direction:column;gap:64px}
+.work{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:48px}.shot{min-width:0}
+.win{width:100%;aspect-ratio:16/9;border-radius:10px;background:#f5f5f7;color:#6e6e73;display:flex;align-items:center;justify-content:center}
+.say{display:flex;flex-direction:column;justify-content:space-between;gap:24px;min-width:0}.top{display:flex;flex-direction:column;gap:12px}
+.work h3{margin:0;font-size:clamp(26px,2.4vw,34px);line-height:1.12;font-weight:600;letter-spacing:-.022em;text-wrap:balance}.work p{margin:0;max-width:26em;font-size:19px;line-height:1.45;color:#6e6e73;text-wrap:pretty}
+.end{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;color:#6e6e73}
+@media(max-width:860px){.works{gap:56px}.work{grid-template-columns:minmax(0,1fr);gap:18px}.say{gap:18px}.top{gap:8px}.work p{font-size:17px}}
+.bar{position:sticky;top:0;z-index:20;height:64px}
+.bi{position:relative;max-width:1240px;height:100%;margin:0 auto;padding:0 20px;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.gl{position:absolute;inset:0;pointer-events:none;opacity:0;background:rgba(255,255,255,.82);-webkit-backdrop-filter:blur(20px) saturate(1.8);backdrop-filter:blur(20px) saturate(1.8);box-shadow:inset 0 -1px rgba(29,29,31,.14);transition:opacity .24s cubic-bezier(.22,1,.36,1)}.bar.on .gl{opacity:1}
+.lg{position:relative;display:flex;align-items:center;min-height:44px;font-size:19px;font-weight:600;letter-spacing:-.02em;text-decoration:none;white-space:pre}.lg i{font-style:normal;display:inline-block;text-align:center}.lg i.x{color:#c8323a}
+.nv{position:relative;display:flex;gap:28px}.nv a{display:flex;align-items:center;min-height:44px;text-decoration:none;white-space:nowrap;-webkit-tap-highlight-color:transparent;transition:color .14s}
+.nv a.cur{color:#c8323a}@media(hover:hover){.nv a:not(.cur):hover{color:#6e6e73}}
+.nv u{position:absolute;left:0;bottom:7px;width:var(--w,0px);height:2px;background:#c8323a;transform:translateX(var(--x,0px)) scaleX(var(--s,0));transition:transform .34s cubic-bezier(.22,1,.36,1),width .34s cubic-bezier(.22,1,.36,1)}
+@media(max-width:620px){.bar{height:56px}.bi{gap:10px}.lg{font-size:17px}.nv{gap:15px;font-size:15px}}
+@media(prefers-reduced-motion:reduce){.gl,.nv a,.nv u{transition:none}}
+@media(prefers-reduced-transparency:reduce){.gl{background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none}}
+</style>
+<template>
+<div style="font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', Inter, 'Helvetica Neue', Arial, sans-serif; font-size: 17px; line-height: 1.5; color: #1d1d1f; background: #fff; overflow-x: clip"><header ref="{{ barRef }}" class="bar" data-now=""><div class="gl"></div><div class="bi">
+<a class="lg" href="/" aria-label="viovaniy, home">viovaniy</a>
+<nav class="nv" aria-label="Main"><a href="#work" data-go="work">Work</a><a href="#how" data-go="how">Process</a><a href="https://whop.com/viovaniy/">Presets</a><a href="#request" data-go="request">Contact</a><u></u></nav>
+</div></header>
+<main>
+<section ref="{{ heroRef }}" aria-label="Intro" style="position: relative; padding: 72px 20px 0; box-sizing: border-box">
+<canvas ref="{{ skyRef }}" aria-hidden="true" style="position: absolute; left: 0; top: -60px; width: 100%; height: calc(100% + 60px); opacity: .1; pointer-events: none"></canvas>
+<div style="position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 20px">
+<h1 style="margin: 0; max-width: 12em; font-size: clamp(42px, 5.9vw, 84px); line-height: 1.04; font-weight: 600; letter-spacing: -0.03em; text-wrap: balance">I make <span ref="{{ glowRef }}" class="glow">your product</span> look as good as it works.</h1>
+<p style="margin: 0; max-width: 30em; font-size: clamp(19px, 1.5vw, 22px); line-height: 1.4; letter-spacing: -0.01em; color: #6e6e73">Motion design for SaaS, digital products and experts.</p>
+<div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 8px"><a href="#request" class="btn ink">Discuss a project</a><a href="#work" class="btn soft">See the work</a></div>
+</div>
+<canvas ref="{{ canvasRef }}" role="img" aria-label="Portrait of viovaniy in a red beanie, drawn with letters. It turns to follow the cursor." style="position: relative; display: block; width: 100%; max-width: 900px; height: clamp(290px, 36vw, 520px); margin: 32px auto 0; border-bottom: 1px solid #dddde0"></canvas>
+</section>
+<section id="work" aria-labelledby="work-h" style="max-width: 1240px; margin: 0 auto; padding-left: 20px; padding-right: 20px; box-sizing: border-box; padding-top: 96px; display: flex; flex-direction: column; gap: 32px">
+<h2 id="work-h" style="margin: 0; font-size: clamp(32px, 4vw, 56px); line-height: 1.07; font-weight: 600; letter-spacing: -0.025em; text-wrap: balance">Work</h2>
+<div class="works">
+<article class="work">
+<div class="shot"><dc-import name="Player"></dc-import></div>
+<div class="say"><div class="top"><h3>Fliq</h3><p>A launch film for a tool that turns a single prompt into AI product shots.</p></div><div class="end"><span>Launch film, 25 seconds</span><a class="btn soft" href="/fliq" aria-label="Explore Fliq">Explore</a></div></div>
+</article>
+<article class="work">
+<div class="shot"><div class="win">Film goes here</div></div>
+<div class="say"><div class="top"><h3>Interface motion</h3><p>[One or two sentences: what the client needed and what the film shows.]</p></div><div class="end"><span>UI animation</span><a class="btn soft" href="/fliq" aria-label="Explore Interface motion">Explore</a></div></div>
+</article>
+<article class="work">
+<div class="shot"><div class="win">Film goes here</div></div>
+<div class="say"><div class="top"><h3>Brand in motion</h3><p>[One or two sentences: what the client needed and what the film shows.]</p></div><div class="end"><span>Brand film</span><a class="btn soft" href="/fliq" aria-label="Explore Brand in motion">Explore</a></div></div>
+</article>
+<article class="work">
+<div class="shot"><div class="win">Film goes here</div></div>
+<div class="say"><div class="top"><h3>Expert video</h3><p>[One or two sentences: what the client needed and what the film shows.]</p></div><div class="end"><span>Reels</span><a class="btn soft" href="/fliq" aria-label="Explore Expert video">Explore</a></div></div>
+</article>
+<article class="work">
+<div class="shot"><div class="win">Film goes here</div></div>
+<div class="say"><div class="top"><h3>Product demo</h3><p>[One or two sentences: what the client needed and what the film shows.]</p></div><div class="end"><span>Demo</span><a class="btn soft" href="/fliq" aria-label="Explore Product demo">Explore</a></div></div>
+</article>
+</div>
+</section>
+<section id="how" aria-labelledby="how-h" style="scroll-margin-top: -36px; max-width: 1240px; margin: 0 auto; padding-left: 20px; padding-right: 20px; box-sizing: border-box; padding-top: 128px; display: flex; flex-direction: column; gap: 48px">
+<h2 id="how-h" style="margin: 0; font-size: clamp(32px, 4vw, 56px); line-height: 1.07; font-weight: 600; letter-spacing: -0.025em; text-wrap: balance; max-width: 22em">How I work</h2>
+<ol style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 32px 24px">
+<li style="display: flex; flex-direction: column; gap: 8px"><h3 style="margin: 0; font-size: 22px; line-height: 1.3; font-weight: 600; letter-spacing: -0.015em">Brief</h3><p style="margin: 0; color: #6e6e73">A call about the task, then an offer with the price and timeline.</p></li>
+<li style="display: flex; flex-direction: column; gap: 8px"><h3 style="margin: 0; font-size: 22px; line-height: 1.3; font-weight: 600; letter-spacing: -0.015em">Concept</h3><p style="margin: 0; color: #6e6e73">Script, storyboard and key frames in the final style. You approve the look before anything moves.</p></li>
+<li style="display: flex; flex-direction: column; gap: 8px"><h3 style="margin: 0; font-size: 22px; line-height: 1.3; font-weight: 600; letter-spacing: -0.015em">Animation</h3><p style="margin: 0; color: #6e6e73">A rough cut set to sound, then full motion. You see previews along the way.</p></li>
+<li style="display: flex; flex-direction: column; gap: 8px"><h3 style="margin: 0; font-size: 22px; line-height: 1.3; font-weight: 600; letter-spacing: -0.015em">Delivery</h3><p style="margin: 0; color: #6e6e73">Two rounds of revisions, then the finished files.</p></li>
+</ol>
+</section>
+<section id="request" aria-label="Request a project" style="max-width: 1240px; margin: 0 auto; padding-left: 20px; padding-right: 20px; box-sizing: border-box; padding-top: 136px; padding-bottom: 40px; scroll-margin-top: -52px"><dc-import name="Form"></dc-import></section>
+</main>
+<footer style="max-width: 1240px; margin: 0 auto; padding-left: 20px; padding-right: 20px; box-sizing: border-box; padding-top: 24px; padding-bottom: 32px; display: flex; flex-wrap: wrap; justify-content: space-between; column-gap: 24px; color: #6e6e73">
+<span style="padding: 10px 0">Viovaniy</span>
+<span style="display: flex; gap: 24px"><a href="https://t.me/designmevova" style="text-decoration: none; padding: 10px 0">Telegram</a><a href="https://www.instagram.com/viovaniy/" style="text-decoration: none; padding: 10px 0">Instagram</a><a href="https://whop.com/viovaniy/" style="text-decoration: none; padding: 10px 0">Whop</a></span>
+</footer>
+</div>
+</template>
+<script>
+class Home extends Component {
+  barRef = (el) => { this.bar = el; };
+  startBar() {
+    const bar = this.bar, page = bar.parentElement, nav = bar.querySelector('.nv'), logo = bar.querySelector('.lg'), line = nav.querySelector('u'), word = 'viovaniy', signs = '.:-ivnoyaVNAOM@';
+    const links = [...nav.querySelectorAll('[data-go]')], parts = links.map((a) => [a, page.querySelector('#' + a.dataset.go)]).filter((p) => p[1]), calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let now = null, timer = 0, held = null;
+    // буквы имени на миг рассыпаются в символы, как голова на первом экране
+    const spell = () => {
+      if (calm.matches) return;
+      if (!logo.children.length) { const r = document.createRange(), t = logo.firstChild, w = [...word].map((_, i) => { r.setStart(t, i); r.setEnd(t, i + 1); return r.getBoundingClientRect().width * logo.offsetWidth / (logo.getBoundingClientRect().width || 1); }); logo.replaceChildren(...[...word].map((c, i) => { const s = document.createElement('i'); s.textContent = c; s.style.width = w[i] + 'px'; return s; })); }
+      let f = 0; clearInterval(timer);
+      timer = setInterval(() => { f++; [...logo.children].forEach((s, i) => { const x = f > i * 0.7 && f < i * 0.7 + 4; s.textContent = x ? signs[Math.floor(Math.random() * signs.length)] : word[i]; s.className = x ? 'x' : ''; }); if (f > 11) clearInterval(timer); }, 55);
+    };
+    const mark = (a, quiet) => {
+      if (a === now) return;
+      const fresh = !now; now = a; links.forEach((l) => { l.classList.toggle('cur', l === a); if (l === a) l.setAttribute('aria-current', parts.length ? 'location' : 'page'); else l.removeAttribute('aria-current'); });
+      if (a) { if (fresh) line.style.transition = 'none'; line.style.setProperty('--x', a.offsetLeft + 'px'); line.style.setProperty('--w', a.offsetWidth + 'px'); if (fresh) { line.offsetWidth; line.style.transition = ''; } }
+      line.style.setProperty('--s', a ? 1 : 0); if (!quiet) spell();
+    };
+    const read = () => {
+      const top = page.getBoundingClientRect().top; bar.classList.toggle('on', top < -8);
+      if (!parts.length) return;
+      if (held) return mark(held);
+      const edge = Math.min(window.innerHeight * 0.3, 240); let a = null; if (top < -8) for (const [l, s] of parts) if (s.getBoundingClientRect().top < edge) a = l;
+      if (a && page.getBoundingClientRect().bottom <= window.innerHeight + 4) a = parts[parts.length - 1][0];
+      mark(a);
+    };
+    const go = (e) => {
+      const a = e.target.closest('a'); if (!a || e.metaKey || e.ctrlKey || e.shiftKey || !parts.length) return;
+      const s = a === logo ? page : (parts.find((p) => p[0] === a) || [])[1]; if (!s) return;
+      e.preventDefault(); held = a === logo ? null : a; if (held) mark(held); s.scrollIntoView({ behavior: calm.matches ? 'auto' : 'smooth', block: 'start' });
+    };
+    // после нажатия выбранный раздел держится, пока человек сам не начнёт прокручивать
+    const free = () => { held = null; }, moves = ['wheel', 'touchmove', 'keydown', 'pointerdown'];
+    moves.forEach((k) => document.addEventListener(k, free, { capture: true, passive: true }));
+    const place = () => { const a = now; if (!a) return; line.style.setProperty('--x', a.offsetLeft + 'px'); line.style.setProperty('--w', a.offsetWidth + 'px'); };
+    const watch = new ResizeObserver(() => { place(); read(); }); watch.observe(nav);
+    document.addEventListener('scroll', read, { capture: true, passive: true }); bar.addEventListener('click', go); logo.addEventListener('pointerenter', spell);
+    if (!parts.length) mark(links.find((l) => l.dataset.go === bar.dataset.now), true); read();
+    this.stopBar = () => { clearInterval(timer); watch.disconnect(); document.removeEventListener('scroll', read, { capture: true }); moves.forEach((k) => document.removeEventListener(k, free, { capture: true })); };
+  }
+  state = { still: false };
+  MAP = '................................................................................................................|................................................................................................................|................................................................................................................|....................................................bbbbbbbb....................................................|...............................................bbccILMNKNOMMJdbb................................................|............................................bcIKJKJKLJNKMMJNKJKKLIb.............................................|..........................................cIJJJJJIOINKJLJLIMHMIJKKKKIb..........................................|.......................................cIJIIJIKJKNJNJLHMIKKNJLJLILJJJJKI........................................|.....................................HJIJIILJLHLHMHOHNIMHIKLLINILJMKJJJKLLc.....................................|...................................cJJJJILLJKHLIKIJIGNILGHLINHNIMIJKMIKKKKKK....................................|..................................JKIIJJKKLILKLIMHPHGLHOGGLIPHHIIOHNIKIMKIJJK...................................|.................................IJJJJJKJKHMIOHIMGRHFKHPGGMKOGIMIMGLKKOJKKJKJML.................................|...............................IIJIKKJKJLHJIILGNGDNFHJGNGGMHIKIMFHOHOIJLKJLKMLLL................................|..............................KJIKJJKKIIJGPHKFGMFGMHLKGOFGNHGQHLIIMIGRIKIMJMLMKJM...............................|.............................KJJLMJKHNILGJIGNHIPHKHHLJFPEGMFFQFFOHHKIPGILKOJNLLLKLL.............................|............................JIKLLKKILIHLGNEELILKHPEHMGGQFHOEFREFMFHMJGNJMFNJMJOKLLLM............................|...........................JIJKJKLKIKHLJGLHIGILFIPDIPHHOEIKEINFHNEHNFFPGLKIOKNJNMLMLM...........................|..........................KKKKIJJMJLIEKFMHIOFFRGIOEHPGGOEINFJJKIKFKLEJKIIPIJKKNLMOLOMN..........................|.........................KKIKKKJIHHOLKIGMHGSFCRGFOFFQFFODJKDKHMKGLKILJFOHLHJPNKKNMMMML..........................|........................KLJKOMKLIFKIIPIHMKIKIFKJEJGEMGGMDKJDLGNKFSGGOIFOHIKLKJJJLPMLMMO.........................|........................KMKMKKNHJIJFGPIKKIKIHLIIEKKELHFNFHMDKDOJFRFGPGJOGIPJHFINMJPNPMPO........................|.......................LKLNMKIIKIIKHKFJJDGIHGJIGGLFIJHGMGKKFIFJJGIIKLGHJHJMELJMNLLINONPON.......................|......................LKLLMLKIHNLKJIIHIFHIJKHFNFLRGLIGJJJKKIKGNKFMLGJMLIGOGEHMOGKMMMQNOLP.......................|.....................JMKLILNKHJHFFFKHHKHMGHIIIPDISEKJHFJLLKJLENKEPKGKOHMJQFHNIKEHJPOKPPMNR......................|.....................OMNKJKHIJGGJKILKKGJPGHNIIMEKPFJKGIGKKKKKDRMFOJJNLESJIKMNGHKKKHLLNMQRP......................|.....................NNKPLHGHHIGPJJJKLFHNEHSGHQHKOFJKINKHJHIJCPKDOHFPJEPJENKHFJNKOKKHIKQQPP.....................|....................NLLKIHJKJHMEOJMFGMGHMIHPIHOFJNGJKKLKIJGJLGRMFQHFNKGNKHPJGKKLHMINPKJJIMQ.....................|...................cKFHJILKNLKJGMGMFJLGHMEGKHGOFJOGKMMPJJOHJMFOMHLFGMGGMHHJJJJOLJLNLONNMOHMU....................|...................NJKKMHKIOKKJFIJJGJPHJPHJMIILCILDIIKKKMLJLMESNKNJMOHKRJGOKLKPMKJNMKIPMMQOO....................|...................LMNLJHKGKIMKGKKIDHMEGPIOPHLOHLOFLHEIFMIJOJDSKFSMKTJKQJJQKIONHKHNMMLPMOPQPK...................|..................JJKKJIJLIHILJHMMMFJMFINEHMKIKKNPJRKGOIGLGIKDMGDTGEPHFQIGOGHMKEJOOLMMMKPRMMRQ..................|.................PNLJJMMMIIKLKJGMIIGKJKIQFHJHIKHMNKMHJKIKOJIMEOKEOJHOJGPIGMIINPJJNPJKLOLOMPORTT.................|...............LONJNLJKJIMKKMIFDMGIJNILLLGMKFIKCIKKJHMNLKRLMRGNNILLJILHMKGOKKJSJIMTOHKNLQMOPRTRS................|...............OOOLJLNKKIHHOKLMILIGFFGOKJJMLHPKIPJFKFHJHNHHNLKQQLPNKOQHRPLNPMLPOLKOJJIPMLJNRQQSQS...............|..............QMLPMMMGKNMIGIHIMLPKLIJFGGFLHIPNLLOIHPLJPIFHHGMFPKJOKKOMHRLKKNILLJGMMOOKOMLKRQMQTOVS..............|.............LTOKMKOMIKKLNLJJEIHQKLOLIMNHJHEKHIOKMJNLOROJQLHNKNMJHKGHNIJKMEMHEMMINNSPMMILNSOKQRSVW..............|.............NPPNLIKKKLIIJMMFJMLIKKLIJNJLPINONKPNKLOLQQOLOMIOOMNPJORJOPIMRKMROHRNLKQOJNMLOOOOOPRTTd.............|............bNNQKJJLMKIHHLMNMNJGEMIMPMMMSOPUMJLRKLSNOQQPQUTLUTJOVNSRPLPLOMSMNUPPTQOMOOJOQRMLOQPUQUe.............|............bQNPPMJKLOPMKHJIRKQKQIKOTNPQLQTSTOTQRRSNQRPNTVUPPXRQVVRVVPQVUTURSPTQNRNIHSNTRMJPRNRSSTO.............|............bRKMPPKLILKMNLJLNLNTKRQRQSRSPSTWYYWWzXWVWWWWXzzzzzvtyzzzWXWWYWRWTRTURPPSSPUNMOPRNOTPUTQ.............|............bQQKMQMLIIKKPMOLQTQUUVWXYWzzzzzzzzzzzzzzzzzzzzzzzynlfrzzzzzzzzzzzzzzWXVVUVSPPSSPQSORUUP.............|............bSPPNMMMMOOOPOTUSUWYzztfuzzzzzzzsrzzzzzzzzzzzzzzzzsgffwzzzzzsemouzzzzzzzzzzzzVRUVTRSSVQ.............|............bRTOLPPTQOTzzzzyzzzzzrsguzzzzzzxqxzzzzzssrrqqqzzzzzulmqzzzzzvfdlsrtvzzzzzzzzzzzXWWVXTXMb............|............bRSQPOQQVzzzuuodqzzzyqrpzzzzzwzwwzzzzzfbcccccbnzzzzwunrxyzzzzugefopstwwywwzyxzzzYXZXWUgbbbbbb.......|............bPOSRTUTYxzrspcevzzwwpqxzzzzfxyxzzzzzmbbbbbbbbbzzzzzyuttyzzzzzxpeemqtrqrqqssuwxszzzZYWdbbbdszz......|............bORVUWVXwvuvsflvxzzwtrtzzzzzezyzzzzzybbbbbbbbbbczzzzzwvtuxyzzzzvtoomlonglgeozuwunszzzzuqrzzzzzu.....|............beVXZzzuvrutonvyyzzwuuzzzzzfyzzzzzzxbbbbbbbbbbbbdzzzzzzxtuwzzzzzxusrqpoonrwzzuvxxqmuvzzzzzyzzzr.....|.....zzwebbbbbYzzvrvwsppqtzyzzxvvyzzzzvozzzzzzpbbbbbbbbbbbbbbbzzzzzzyvvvxzzzzzzxwvvwyzzzywwvwwuorvwyzzzyzze.....|.....zzzzzqfnuzztsuvsrtsszzzzzuwxzzzzzbzzzzzzfbbbbbbbbbbbbbbbbczzzzzzzxwvwzzzzzzzzzzzzzzzzwwwvxxwvwyzzzzzzb.....|.....zzzzzzzzzytuwwuuuttzzzzzzuxzzzzzebwzzzwcbbbbbbbbbbbbbbbbbbfzzzzzzzzwvzzzzzzzzzzzzzzzzyxxxwxxwxyzzzzzsb.....|.....xzysuwxzywvvvvxvuuyzzzzzzwzzzzzrbbbsscbbbbbbbbbbbbbbbbbbbbbdvzzzzzzzyyzzzzzzzzzzzzzzywzzyyxxwzzzzzzzbb.....|......zzzvpvzzwwwvuuwxzzzzzzzyzzzzzpbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbfwzzzzzzzzsvvxzzzzzzzzzzyxxzzyzzzzzzzznbb.....|......zzzzwtzzzyxxyyyzzzzzzzzzzzzzqbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbcmtvunbbbfptvxzzzzzzzzzzzzzyzzzzzzzzzcbb.....|......dzzzztxzzzzzyzzzzzzzzztumnzwbbbbcddcbbbbbbbbbbbbbbbbbbbbbbbbbbbfuzymdbbcfptvzzzzzzzzzzzzzzzzzzzzzzbbm.....|......bzzzzxuzzzzzzzzzzzzzzzbbbttbeuzzzxwwyxwrmdbbbbbbbbbbbbbbbbceqzzzzzzzzzzgbcgptzzzzzzzzzzzzzzzzzzzzxpzzz....|......bgzzzzyxzzzzzzzzzzzzzmbbbfdwzzzzzzzyxxwvuyzdbbbbbbbbbbbbbxzzzzzzzzzzzzzzzebdgrzzzzzzzzzzzzzzzzuvzzzzzzd...|......bbxzzzzzzzzzzzzzzzzzvbbbbpzzzzzzzzzzzzzzzzzzbbbbbbbbbbbbzzzzzzzzzzzzzzzzzzubdgrwzzzzzzzzzzzzzzwuzzzzzz....|......bbbzzzzzzzzzzzzzzzzzebbbszzzzzzzzzzzzzzzzzzzdbbbbbbbbbbbzzzzzzzzzzzzzzzzzzzybdgrwzzzzzzzzzzzzzzzzzzzzz....|......bbbbzyzzzzzzzzzzzzztbbbfzzzzvofflovyzzzzzzzzdbbbbbbbbbbbzzzzzzzzzwrolmpwzzzzrcenuzzzzzzzzzzzzzzzzzzzzo....|.....rrruzzzzzzzzzzzzzzzzfbbbzzzgbbbbbbbbbbeqyzzzzbbbbbbbbbcbbrzzzzxpfdcbbbbbbbfzzzcdfpzzzzzzzzzzzzzzzzzzzz.....|....zzzzzzzzzzzzzzzzzzzzwcbbbpfbbbbbbbbbbcddddemqfbbbbccbccccccuwrmffedcbbcbbbbbcgudbeozzzzzzzzzzzzzzzzzzz......|.....zzzzxyzzzzzzzzzzzzzpbbbbbbbbbbbbbbbbbbbcefeeedcbbbbbccbcefllnlecbbbbbbbbceedccccfovzzzzzzzzzzzzzzzzzz......|.....zzzzzzzzzzzzyzzzzzzdbbbbbbcbbbbbbbbbbbbbdefffdbbbcbbbcccfpqomebbbbbbbbbbbdeeddddflqzzzzzzzzzzzzzzzzz.......|......zzzzzzzzzzzxzzzzzzbbbbbbccbbbbbbbbbbbbbbbdgfdcbbbbbbccenrrncbbbbbbbbbbbbcddddeeefozzzzzzzzzzzzzzzzf.......|......czzzzzzzzzzxzzzzzzbbbbbccbbbbbbeeeedcbbbbdffecbbbbbbbdgstndbbbbbceffecbbbcddeedefmzzzzzzzzzzzzzzzzr.......|.......zzzzzzzzzzyyzzzzybbbbbbbbdpzzzzzvuzzzvlecdfedbbbbbbcenttebdluzzxzzzzzzztnfdeedefgyzzzzzzzzzzzzzxzu.......|.......zzzzzzzzzzwzzzzzvbbbbbbbqzzobbzsbfvzzzrzmdddccbbbbbcfprqdmztxqbdzzzzeblzzzfdddeegyzzzzzzzzzuzzzzzm.......|.......zzzzzzlzzvyzzzzzsbbbbbbczzdbbfzzuzzzzzbdzfccccbbbbbcfnolfzfbzzzzzzzzrbbbzzlddddegvzzzzzxorsmzzzzz........|........zzzzpffffuzzzzzrbbbbbbbqfbbbmzzzzzzzzbbcfccccbbbbbcfmnlnfbbzzzzzzzzrbbbgueddddefszzzzzwqrtrrzzzz........|.........zzzdbbdfqzzzzzobbbbbbbbbbbbezzzzzzzzbbbcbcccbbbbbcggffebbbvzzzzzzznbbbdbccccdefqzzzzzvutsrnzzz.........|..........zzbbbemfzzzzzlbbbbbbbbbbbbbyzzzzzzobbbbbbccbbbbbcggeddbbbfzzzzzzzbbbbbbbbbcdefqzzzzzvyuqomzz..........|...........zbbbemduzzzzfbbbbbbbbbbbbbbwzzzwobbbbbbcccbbbbbcfgfdcbbbbftzzzybbbbbbccbbcdeepzzzzzvyunglz...........|............bbbeldgzzzzfbbbbbbbbcbbbbbbbbbbbbbbbbbcccbbbbbcfffdcbbbbbbbbbbbbbbcdccbbcdefqzzzzyvyungmc...........|............cbbefcbzzzzfbbbbbbbbcccbbbbbbbbbbbbbbbcccbbbbbcffedbbbbbbbbbbbbbdeeeccccceeeqzzzztvxullq............|............ecbeecblzzzfbbbbbbbbccccccccbbbbbbbbbbccdbbbbbcffedbbbbbbbbbbccdeeddccccdeefqzzzzuuwrgmt............|............ddbcebbbzzzfbcbbbbbbbbbcccbbbbbbbbbbbccccbbbbbcfffdcbbbbbbbbbbccdddddccddeffqzzzxwtunfor............|.............ebbebbbgzzlbccccbcbbbbbbbbbbbbbbbbbbccccbbbbbceffdcbbbbbbbbbbbcccdddcddefffrzzzyuttffpl............|.............gcbccbbbzzobddcccccccbbbbbbbbbbbbbbbcccbbbbbbceffecbbbcbbbbbbcccccddddeefferzzzzusoelt.............|..............dbbcbbclzocddcccbccccbbbbbbbbbbbbbbcbbbbbbbbbdeeeccbbbcccccccccddddddeffgfpzwzxurffnr.............|..............gcbbbbccrmcddccccccccbbbbbbbbbbbbbcbbbbbbbbbbdddedcbbccccccccccdddddeffglgnuvxwsmfmt..............|...............fcbbbbbefcdddccccccccccbbbbbbbbbbcbbbbbbbbbbdeeeecbbcccccccccdddddeffgllgputqolgls...............|................ecbbbbddcdddcccccccccccccbbcbbbbcccbbbbbbbbdefffccbcccccccddddddeefflmlgqrnlmllr................|.................ecbbbcdcddddcddccccccccccccbbbbcdccbbbbbbcdfffocbbcccccccdddddeeefgllglrqmllnr.................|.................toeccdfcddddddddccccccccccccbbbcgddccbbbcdgpqsscbbccccddddddeeeffflllfltqnnqwx.................|.................bfuogoqdcdddddddcccccccccccbbbbcwwqgddddemvyzzrcbccccccdddddeeeffgllgffssrtxlb.................|.................bbbtzzzlbcddddddddcccccccccbbbbbqzzzutsuwzzzzzmcbcccdddddddeeeffflmmgemyzztbbb.................|.................bbezzzzzbcddddddddcccccccccccbbbcguzzyzzzzzzztecccccccdddddeeeffgmmlfdyzzzznbb.................|.................bezzzzzzccddddddddddccccccccbbbbbcfmwyyyzzzzsgdcccccccdddddeeefflmmlfdzzzzzzmb.................|.................rzzzzzzzfbddddddddddccccccccbbbbbbcelvzzzzypfedcccccdddddedeeffflmmmflzzzzzzzs.................|.................zzzzzzzzpbdddddddddcccccccccbbbbbbbbdgquurmfedcbcccccdcdddeeeffglmnlfqzzzzzzzz.................|.................zzzzzzzzybcddddddddcccccccccbbbbbbbbbddeedccccbccccddddddeeeffglnnnlevzzzzzzzz.................|...................rvzzwuzbcdedddddcdcccccccbbbbbbbbbbbbbbbbbbbbcccdddeddddeeffgmonmldzvszzxr...................|......................bbbzfbdeeeddddcdccccccbbbbbbbbbbbbbbbbbbbbbccdeeeddddeffglnoooglzbbb......................|........................bzvbeeeeedddddddddddcbbbbbbbbbbbbbbbbbbbbbceonfeddeeffgmoooolszb........................|........................btzdeeeeeedddddddddedbbbbdfnomedcegorpomlmowznedddeffgmooppofzub........................|........................bvzqdfeeeedddddddddfuttuvvwvtqpppqtwyzzzzzzvcbcccdefgmoppqppqzwb........................|........................bzzzeeffeeeeddddddcbbdovzzzzzzzzzzzzzzxvrgcbbbbcddeflnprrqolzzzc........................|.........................zzzqefffffeeddddccbbbbbbbbbbdgnngebbbbbccbbbcccdefgmprssspqzzz.........................|..........................zzzfgffffeeedddcccbbbccbbbbbbbbbbbbbcddddcccccdeflnqrsturyzz..........................|............................bdnlffffeedddcccccccdddcbbbbbbcbcdefgfddddddefgmprstuvob............................|..............................pngffffeddddcccccddfffeddccccdfnrpfeddddeeefmprstuvx..............................|...............................pmlfffeeddddddddddflptvutsuwyyvqfeedddeeefgoqstuvx...............................|...............................romlffeeeddddddddddegotwxxxvtqmggfeedeeeefnqrtuvwz...............................|................................somlffeedddddddddedeegmmlnnnllgfeeddeeefgprtuvwz................................|.................................tpnlgfeddddddddddeeeeeeeeffeeedddddeeffnrtuvwz.................................|..................................uqnmffeddcccccccccccccccccccddddddeefmrtvwxz..................................|...................................uqomgfdddcccccbbbbbbbbbcccccdddddeflqtuwxz...................................|...................................xvqnmfeedccccbbbbbbbbbbcccccccdddelqsuwyzz...................................|....................................yuromfedddcccbbbbbbccccccccccddelqtuwyzz....................................|......................................xsolfedccccbbbccccccccccccddefqtvwyz......................................|.......................................zromgedcccccccccccccccccddefpvvxzz.......................................|........................................zupnfeddccccccccccccdddeefouvyzz........................................|.........................................zwsngfedddcccccdcddddeflpuxzzz.........................................|..........................................xzuplfeedddddddddeeefmrvyzzz..........................................|............................................zzvqngfffffffffflnrvzzzz............................................|..............................................zzzwsrrrqrrstuvyzzzzq.............................................|................................................zzzzzzzzzzzzzzzzm...............................................|..................................................otzzzzzzzzvpd.................................................|.....................................................bbccbb.....................................................|................................................................................................................|................................................................................................................|................................................................................................................'.split('|');
+  RAMP = ['.', ':', '-', 'i', 'v', 'n', 'o', 'y', 'a', 'V', 'N', 'A', 'O', 'M', '@'];
+  INK = ['#a3a3aa', '#77777e', '#4a4a50', '#111113'];
+  RED = ['#e08a8f', '#d4555c', '#c8323a', '#a3222a'];
+  glowRef = (el) => { this.glow = el; }; warm = { x: 22, y: 20 };
+  shine(now) {
+    const e = this.glow; if (!e || !now) return;
+    const t = now / 1000, s = Math.sin, r = this.want && e.getBoundingClientRect(), to = r && r.width && this.want.y > r.top - 160 && this.want.y < r.bottom + 160 ? { x: (this.want.x - r.left) / r.width * 100, y: (this.want.y - r.top) / r.height * 100 } : { x: 50 + 52 * s(t * 0.62) + 10 * s(t * 1.37), y: 45 + 45 * s(t * 0.83 + 1) };
+    this.warm.x += (to.x - this.warm.x) * 0.07; this.warm.y += (to.y - this.warm.y) * 0.07;
+    const put = (k, v) => e.style.setProperty('--' + k, v.toFixed(1) + '%');
+    put('ax', this.warm.x); put('ay', this.warm.y);
+    put('bx', 50 + 48 * s(t * 0.41 + 2.1) + 9 * s(t * 1.13)); put('by', 55 + 50 * s(t * 0.57 + 0.6));
+    put('cx', 50 + 50 * s(t * 0.33 + 4) + 8 * s(t * 0.9)); put('cy', 50 + 55 * s(t * 0.47 + 3));
+    put('dx', 50 + 55 * s(t * 0.27 + 5.4)); put('dy', 50 + 50 * s(t * 0.71));
+  }
+  look = { x: 0, y: 0 }; want = null;
+  canvasRef = (el) => { this.canvas = el; };
+  skyRef = (el) => { this.sky = el; }; heroRef = (el) => { this.hero = el; };
+  CLOUDS = ["............................................aaabegijfghjkmpp............................|...........................................aaabefcefegjlmmpp............................|..........................................aaacfjiikiihfefgik............................|...................................aaaaaaaaabddeeggcddcacghig...........................|.................................aaaaaaaacbaabdfghheeddbceedd...........................|................................aaaaaccbdgdbceghijjdbceaacdbch..........................|................................aaaacdeghfbbdgijkifcfihdfjkhlqp.........................|................................aabdgedcbaaaacfhgbcffffgjlnrvv..........................|................................aabdbaaaaaaaaabcbchiffhjjlqvu...........................|...................aaaaa.....a.aaaaaaaaaaaaaabcdehkihjlnpsvukecd........................|..................aaaaaaaaaaaaaaaaaaaaaaaaabcddefgijloqrtvungcceg.......................|.................acaaaaabaababbabdbaaaaabbcdefghiiklnqsuurliighjhf......................|................aaaaacdffeggeffgjkfbabbcdefgghijklmnopqqldeebbcehieb....................|..............aaaaabeefghjlkklnonjfccdeefghijkklmnoppppnedgfcefhfebaaa..................|.............aaaccekjgikmoommoolgedbcfghijjklmnoopqqqoliehkihjkkggcaaaaaa...............|.............cefhkmnklnpqroiiiifcefehkjjklmmnopqqrrrohggimommoqqmiegggcaabdf............|..............ggimomnprttqkiiifdfjihknllmnnoooprssqnjhijllnooqqnjhjliheeilpqq...........|...............gknkhkoppmkkkkkijmmjijllklnnmnoqssohghgfegijlkjjkkmomiiknruxyu...........|......bbbabbaaabfgffghjkklmmmmljjhhededfffhiloqqnfdfgfgimpqrollmmnnklnqtvxyso...........|......aaabccbbbfjiifgijlmnooongbccdfgghjkffghijjifhjjlnorvxwqooopqrqqtwyzzvoomide.......|......bcdgjjjgilookfghkoppqqqohgiikjhjjlnihhijjkjffjmooptwwtqqqrssttuxzzywpnnlecdfk.....|.....bdghknpnlortrjggiloqrsroigikkjjlnpspkjkklmmmkmqqmmoqtvvssstuuqmqtyxqpoonkhjjmnn....|....gfklnrspkkmnnmjihkpqmnnlijmnnmnoqsusmllmnnopqqrrpoqsuwxurrssrpmpuvvonllihilnoqqts...|....lnrrtsnlmnooojghkqrmklllnqrpoqsuwxxronoopqrsstsqrtvxyzzsnnnmnonqtvurqopmlmoqsuwyx...|.....qtvvqnopqsssppqpspmmnopqtsrtvxyzzvqppqrsstuvwwvwyzzzzxqppprtstwyzyuuvsppqsvxyzz....|.......rqqrstvwxywtuwvqppqrtuuuwyzyxwusrrsstuvwxyyzzzzzzzwsrrrstvwyzzzzzywsstvxyzzz.....|........rtuwyzzzzzttusrrstvwyyzzzzwttstttuvwxyyzzzzzzzzwutsttuvxyzzzzzzzxvwxyzzzzzz.....|.........uxzzzzzzytsstuvwxyzzzzzzzyvuuvvwxyyzzzzzzzzzzyvuuvvwxyzzzzzzzz..yzzzzzzzz......|............yzz...uuvwxyzzzzzzzzzzyxxxyyzzzz...zzzzzzz......zzzzzzzzz......zzzzz........|...................wyzzz.zzzzzzz...zz.......................zzzzzzzz....................|...........................zzz...............................zzzz.......................|........................................................................................|........................................................................................|........................................................................................", "................................................ebaaaa..................................|...................................aaaaa......aaaaaaaaaaa...............................|............................aaaaaaaaaaaaaaaaaabbaaaaaaaaaa..............................|...........................ebaaacdbaaaaaaaaaaabcddbaaaaaaa..............................|..........................jkifcbdfbbbaaaaaaaaacccffcaaaaaa..............................|.........................mmjijhfffcbdcbabdhgedgfdbbaaaaaaaa.............................|..........................tqnmmlkhfeehebacilkjjgedbbbaaaaaaa............................|..........................qtsrqstpljhjkgcbbcceihfdceecbaaaaaa...........................|...........................nqrsuwvroljjhecbbbdkkjhghhgedbbdbaaaaa.......................|........................aaabfmoosvuqnjgfedcbbbfklkkkjjihfefdaaaaaa......................|.....................aa.accaabcgmoomkjigfeedcccdehmnmllkihggdefcaaa.....................|...................aaaaabdecaaabkmnmmlkjihgfeeddddglonmkiefjhggecbaa....................|...............baabacgedccdggdbbimnonnmlkjihhgfeedddgkiefcciklkhfgeaa...................|..............ifdgifgihhkjhhkkgddhnppponmmlkjihgfedbchhdbaachlmljgdbaaaaa...............|.............oomjjmnonlkmpoljigiiglrrrqqponmlkjigefdbdhhgdbabdfhjgedcaaaa...............|.............uwtoljkqqnkilqqomklonpttsssrqponmllkghgdcdeikheddddgjkjkgdca...............|..............yxtqnlmlkjiilqrqonllmpqrtttssqnkkkighihhghiklihgfeegmonlhdb...............|..............utssqonmmkkjijmnnoonmknnotutttsqpnlkjmppnnmlmlkihggfgkpolhcb..............|...........ff.qtomnooponmlkjjhfdgkprrpnnonmmnrsrpomlnttsqqpomlkjhhgfgiffdbbaaa..........|........lhcdegotrolknqqqpommmnkhggiqtqnlkjiihjnqrqpnmrrqssrqpomkihhfcadihhgfcaa.........|........qnigijlpoooklpssrqonpsqnnnlmponmlkjiihhiijigflrrtvusrqnkhfhhfdddfkmliebbb.......|........roljjjmtuuwtrqruuqmjimpnlmloqqponmlkkjihhgfeeflopuwtrtrpmlopljieehjmolhfdc......|.......vxvrpnllpvyyyxvttuusommponmnrtsrqpponmlkjihhgffjpoqvvuwvtqprronpmkkkklmmljii.....|........zzxtronnpvyxwtqpqwyvsstsrqrvvvutsrqponnmlkjihhknmmpqpppomlqutrrqpponlkknok......|........yzzyvsrppquvusrqqrtvusuvuuwyyyxwvutsrqponmllkknqqrsrqponmlmrvwusuusrpnmkjj......|........yzzzyxvustxxwvutsrqrvxxwvwzzzzzyxwvuttsrqponnnrutvwutsrponnmoswyyyxvtsqomn......|.........zzzzzzyxyzzzyxwutssswzzzzzzzzzzzzyxwcuttsrqqquzyzzyxvutrqpoopvzzzzzywusq.......|..........zzzzzzzzzzzzzyywvuuuvwyzzzzzzzzzzzcyxwvvutttvzzzzzzyywvusrrrvzzzzzz...........|.............zzzzzzzzzzzzzyyxwwwyzzzzzzzz...zzzzyyxwwwyzzzzzzzzzyywv....................|......................zzzzzzzzyy...zzzzzz.....zzz.zzyy..zzzzzz..........................|........................zzzz............................................................|........................................................................................|........................................................................................|........................................................................................"];
+  SHADE = ['#77777e', '#4a4a50', '#1d1d1f', '#1d1d1f'];
+  componentDidMount() { this.startBar(); document.addEventListener("touchstart", this.touch, { passive: true });
+    this.mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    this.onMq = () => { this.setState({ still: this.mq.matches }); this.play(); };
+    this.mq.addEventListener('change', this.onMq);
+    this.sizer = new ResizeObserver(() => { this.fit(); this.draw(performance.now()); });
+    this.sizer.observe(this.canvas); if (this.hero) this.sizer.observe(this.hero);
+    this.seen = new IntersectionObserver(([e]) => { this.shown = e.isIntersecting; this.play(); });
+    this.seen.observe(this.hero);
+    window.addEventListener('pointermove', this.point);
+    document.documentElement.addEventListener('pointerleave', this.leave);
+    this.fit(); this.shown = true; this.play();
+  }
+  touch = () => {};
+  componentWillUnmount() { this.stopBar(); document.removeEventListener("touchstart", this.touch);
+    cancelAnimationFrame(this.raf); this.sizer.disconnect(); this.seen.disconnect();
+    this.mq.removeEventListener('change', this.onMq);
+    window.removeEventListener('pointermove', this.point);
+    document.documentElement.removeEventListener('pointerleave', this.leave);
+  }
+  point = (e) => { if (e.pointerType === 'mouse') this.want = { x: e.clientX, y: e.clientY }; };
+  leave = () => { this.want = null; };
+  play() {
+    cancelAnimationFrame(this.raf);
+    if (this.mq.matches || !this.shown) return this.draw(0);
+    const loop = (now) => { if (now - (this.last || 0) > 32) { this.last = now; this.draw(now); } this.raf = requestAnimationFrame(loop); };
+    this.raf = requestAnimationFrame(loop);
+  }
+  fit() {
+    const c = this.canvas, r = c.getBoundingClientRect(), k = Math.min(2, window.devicePixelRatio || 1);
+    this.w = c.clientWidth; this.h = c.clientHeight; c.width = this.w * k; c.height = this.h * k;
+    this.g = c.getContext('2d'); this.g.setTransform(k, 0, 0, k, 0, 0);
+    const s = this.sky;
+    if (s) { this.sw = s.clientWidth; this.sh = s.clientHeight; s.width = this.sw * k; s.height = this.sh * k; this.sg = s.getContext('2d'); this.sg.setTransform(k, 0, 0, k, 0, 0); this.head = c.offsetTop + 60; }
+    this.cell = this.w < 600 ? 5 : 7; this.line = this.cell * 1.45;
+  }
+  drawSky(now) {
+    const g = this.sg, w = this.sw, tick = this.tick = (this.tick || 0) + 1;
+    if (!g || !w || (now && tick % 2)) return;
+    const box = this.sky.getBoundingClientRect(), small = w < 760, cell = small ? 4 : 7, line = cell * 1.45, t = now / 1000;
+    const m = this.want && { x: this.want.x - box.left, y: this.want.y - box.top }, edge = small ? w * 0.2 : Math.max(w * 0.5 - 455, w * 0.1);
+    // левое облако выходит из-за края на уровне заголовка, правое ниже, у головы
+    const spots = [{ map: this.CLOUDS[0], x: edge - (small ? 85 : 80) * cell, y: small ? this.head - 205 : 235, k: 1 }, { map: this.CLOUDS[1], x: w - edge - (small ? 6 : 23) * cell, y: small ? this.head - 150 : this.head + 60, k: -1 }];
+    g.clearRect(0, 0, w, this.sh);
+    g.font = `700 ${(cell * 1.5).toFixed(1)}px ui-monospace, Menlo, Consolas, monospace`; g.textBaseline = 'top';
+    const piles = {}, beat = Math.floor(t * 3);
+    for (const s of spots) {
+      s.rows = s.map.split('|');
+      const ox = s.x + (now ? Math.sin(t * 0.16 + s.k) * 14 * s.k : 0) - this.look.x * 12 * s.k, oy = s.y + this.look.y * 6 * s.k;
+      for (let j = 0; j < s.rows.length; j++) for (let i = 0; i < s.rows[j].length; i++) {
+        const code = s.rows[j][i]; if (code === '.') continue;
+        let x = ox + i * cell, y = oy + j * line; if (x < -cell || x > w) continue;
+        if (m) { const dx = x - m.x, dy = y - m.y, d = Math.hypot(dx, dy), R = cell * 13; if (d < R && d > 0) { const f = (1 - d / R) * cell * 3.4; x += dx / d * f; y += dy / d * f; } }
+        const tone = (code.charCodeAt(0) - 97) / 25, n = Math.abs(Math.sin(i * 12.9898 + j * 78.233 + Math.floor((beat + i * 3 + j * 5) / 11) * 3.7) * 43758.5453) % 1;
+        const c = this.RAMP[Math.max(0, Math.min(14, Math.floor((0.1 + tone * 0.85 + (n - 0.5) * 0.14) * 15)))], shade = this.SHADE[Math.min(3, Math.floor(tone * 4.6))];
+        (piles[shade] = piles[shade] || []).push(c, x, y);
+      }
+    }
+    for (const shade in piles) { g.fillStyle = shade; const p = piles[shade]; for (let q = 0; q < p.length; q += 3) g.fillText(p[q], p[q + 1], p[q + 2]); }
+  }
+  cellAt(u, v) {
+    const rows = this.MAP, x = Math.floor(u * rows[0].length), y = Math.floor(v * rows.length);
+    return rows[y] === undefined ? undefined : rows[y][x];
+  }
+  draw(now) {
+    const g = this.g, w = this.w, h = this.h;
+    if (!g || !w) return;
+    const box = this.canvas.getBoundingClientRect(), size = Math.min(w * 0.94, h * 1.16), tall = size * this.MAP.length / this.MAP[0].length;
+    const left = (w - size) / 2, top = 14, t = now / 1000, m = this.want && { x: this.want.x - box.left, y: this.want.y - box.top };
+    const lim = (v) => Math.max(-1, Math.min(1, v));
+    const aim = m ? { x: lim((m.x - w / 2) / (w * 0.4)), y: lim((m.y - tall * 0.45) / 420) } : { x: Math.sin(t * 0.8) * 0.75, y: Math.sin(t * 0.53) * 0.35 };
+    const ease = now ? 0.09 : 1;
+    this.look.x += (aim.x - this.look.x) * ease; this.look.y += (aim.y - this.look.y) * ease;
+    const turn = this.look.x * 0.15, nod = this.look.y * 0.085, beat = Math.floor(t * 7);
+    this.drawSky(now); this.shine(now);
+    g.clearRect(0, 0, w, h);
+    g.font = `700 ${(this.cell * 1.5).toFixed(1)}px ui-monospace, Menlo, Consolas, monospace`;
+    g.textBaseline = 'top';
+    const piles = {};
+    for (let y = 0, j = 0; y < h; y += this.line, j++) for (let x = left - this.cell * 6, i = 0; x < left + size + this.cell * 6; x += this.cell, i++) {
+      let px = x, py = y, near = 0;
+      if (m) { const dx = x - m.x, dy = y - m.y, d = Math.hypot(dx, dy), R = this.cell * 13; if (d < R) { near = 1 - d / R; px -= dx * near * 0.75; py -= dy * near * 0.75; } }
+      const u = (px - left) / size, v = (py - top) / tall, a = (u - 0.5) / 0.52, b = (v - 0.5) / 0.52, deep = Math.sqrt(Math.max(0, 1 - a * a - b * b));
+      const code = this.cellAt(u - turn * deep, v - nod * deep);
+      if (!code || code === '.') continue;
+      const hat = code < 'a', tone = (code.toLowerCase().charCodeAt(0) - 97) / 25;
+      const n = Math.abs(Math.sin(i * 12.9898 + j * 78.233 + (near > 0.15 ? Math.floor(t * 14) : Math.floor((beat + i * 3 + j * 5) / 9)) * 3.7) * 43758.5453) % 1;
+      const s = tone + (n - 0.5) * (near ? 0.5 : 0.07), k = Math.max(0, Math.min(this.RAMP.length - 1, Math.floor(s * this.RAMP.length)));
+      const shade = (hat ? this.RED : this.INK)[Math.min(3, Math.max(0, Math.floor(tone * 4.4)))];
+      (piles[shade] = piles[shade] || []).push(this.RAMP[k], x, y);
+    }
+    for (const shade in piles) { g.fillStyle = shade; const p = piles[shade]; for (let q = 0; q < p.length; q += 3) g.fillText(p[q], p[q + 1], p[q + 2]); }
+  }
+  renderVals() { return { barRef: this.barRef, canvasRef: this.canvasRef, skyRef: this.skyRef, heroRef: this.heroRef, glowRef: this.glowRef }; }
+}
+</script>
