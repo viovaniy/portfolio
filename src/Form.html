@@ -78,7 +78,7 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;font-o
 <div class="f">
 <div ref="{{ cardRef }}" class="fc" style="{{ cardStyle }}">
 <sc-if value="{{ open }}">
-<h2 style="font-size: clamp(30px, 3vw, 40px); line-height: 1.08; font-weight: 600; letter-spacing: -0.025em">Have a product to show?</h2>
+<h2 style="font-size: clamp(30px, 3.33vw, 48px); line-height: 1.08; font-weight: 600; letter-spacing: -0.025em">Have a product to show?</h2>
 <form onSubmit="{{ send }}" noValidate="{{ true }}" style="display: flex; flex-direction: column; gap: 28px; margin: 0">
 <div class="two">
 <div class="fl"><label class="lb" for="r-name"><span>Name</span><em id="e-name" role="alert">{{ nameError }}</em></label><input id="r-name" ref="{{ nameRef }}" class="in" placeholder="Anna" value="{{ name }}" onChange="{{ nameSet }}" aria-invalid="{{ nameBad }}" aria-describedby="e-name" autocomplete="name" maxlength="80"></div>
