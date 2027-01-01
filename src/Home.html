@@ -171,7 +171,7 @@ class Home extends Component {
     const ink = (i) => { if (i.complete && i.naturalWidth) { t.drawImage(i, 0, 0, cols, rows); blush(); } };
     if (film && pic.poster) { const i = new Image(); i.onload = () => ink(i); i.src = pic.poster; } else if (pic.tagName === 'IMG') ink(pic);
     // у каждого квадрата свой кадр: волна идёт сверху, край у неё рваный
-    const from = performance.now() + wait, WAVE = 11, FADE = [1, 0.86, 0.6, 0.34, 0.14], when = Array.from({ length: cols * rows }, (_, n) => { const x = n % cols, y = Math.floor(n / cols), r = Math.abs(Math.sin(x * 12.9898 + y * 78.233) * 43758.5453) % 1; return Math.round(((y + 0.5) / rows * 0.64 + r * 0.36) * WAVE); });
+    const from = performance.now() + wait, WAVE = 5, FADE = [1, 0.62, 0.26], when = Array.from({ length: cols * rows }, (_, n) => { const x = n % cols, y = Math.floor(n / cols), r = Math.abs(Math.sin(x * 12.9898 + y * 78.233) * 43758.5453) % 1; return Math.round(((y + 0.5) / rows * 0.64 + r * 0.36) * WAVE); });
     let last = -1;
     const step = (now) => {
       if (!c.isConnected) return; const f = Math.floor((now - from) / 1000 * 15); if (f < 0 || f === last) return requestAnimationFrame(step); last = f;
