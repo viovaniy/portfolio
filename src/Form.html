@@ -191,13 +191,17 @@ class Form extends Component {
   unpost() { clearTimeout(this.late); (this.film || []).forEach((a) => a.cancel()); this.film = null; }
   KINDS = { 'Launch film': 'a launch film', 'Product demo': 'a product demo', 'Expert video': 'an expert video', 'Something else': 'something a bit different' };
   BUDGETS = { '$2,000+': '$2,000 or more' };
-  // ползунок бюджета: шаг $100, левый край значит «не указан»; на рубежах 500, 1000, 1500 и 2000 крутится счётчик
-  moneyRef = (el) => { if (this.reel) this.reel.stop(); this.reel = el ? makeReel(el) : null; if (el) this.reel.set(this.state.budget || 'Not set'); };
+  // ползунок бюджета: шаг $100, левый край значит «не указан»; пока ведут, сумма просто меняется,
+  // а когда отпустили (или замерли на полсекунды), один раз прокручивается целиком
+  moneyRef = (el) => { clearTimeout(this.rest); if (this.reel) this.reel.stop(); this.reel = el ? makeReel(el) : null; if (el) this.reel.set(this.state.budget || 'Not set'); };
+  moneyRest = () => { clearTimeout(this.rest); if (!this.fresh) return; this.fresh = false; if (this.reel && this.state.money) this.reel.spin(); this.wave(this.state.budget, 0.9); };
   moneySet = (e) => {
-    const n = Number(e.target.value), was = this.state.money; if (this.busy || n === was) return;
-    const text = n === 0 ? '' : '$' + (n * 100).toLocaleString('en-US') + (n === 20 ? '+' : ''), mark = [5, 10, 15, 20].some((m) => (was < m && n >= m) || (was > m && n <= m));
+    const n = Number(e.target.value); if (this.busy || n === this.state.money) return;
+    if (this.bar !== e.target) { this.bar = e.target; this.bar.addEventListener('pointerup', () => this.moneyRest()); }
+    const text = n === 0 ? '' : '$' + (n * 100).toLocaleString('en-US') + (n === 20 ? '+' : '');
     this.began = this.began || Date.now(); this.setState({ money: n, budget: text });
-    if (this.reel) this.reel.set(text || 'Not set', mark); if (mark) this.wave(text, 0.9);
+    if (this.reel) this.reel.set(text || 'Not set');
+    this.fresh = true; clearTimeout(this.rest); this.rest = setTimeout(this.moneyRest, 500);
   };
   TIMES = { 'As soon as possible': 'as soon as possible', 'Within a month': 'within a month', 'This quarter': 'this quarter', Flexible: 'whenever it is ready' };
   /* закат из символов: облака плывут, волна от ввода и нажатий сдвигает символы и подставляет в них буквы человека */
