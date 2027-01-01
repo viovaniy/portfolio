@@ -141,28 +141,27 @@ class Home extends Component {
     const need = (e) => e.matches('.steps, .steps li') ? 0.4 : e.matches('.work') ? Math.min(0.55, 0.6 * window.innerHeight / (e.offsetHeight || 1)) : 0; // сколько должно быть видно, чтобы начать
     const show = (e, i) => { sight.unobserve(e); e.style.setProperty('--i', Math.min(i, 8)); e.dataset.rv = 'in'; if (open.has(e)) open.get(e)(); timers.push(setTimeout(() => { delete e.dataset.rv; e.style.removeProperty('--i'); }, 3600)); };
     const sight = new IntersectionObserver((seen) => { let i = 0, steps = 0; seen.forEach((s) => { if (s.isIntersecting && s.intersectionRatio >= need(s.target)) show(s.target, s.target.matches('.steps li') ? steps++ : s.target.matches('.steps, .stage') ? 0 : i++); else if (s.boundingClientRect.bottom < 0) { show(s.target, 0); } }); }, { rootMargin: '0px 0px -60px 0px', threshold: Array.from({ length: 21 }, (_, i) => i / 20) });
-    list.forEach((e) => { e.dataset.rv = 'wait'; if (e.matches('.work')) open.set(e, this.glass(e.querySelector('.shot'))); sight.observe(e); });
+    list.forEach((e) => { e.dataset.rv = 'wait'; if (e.matches('.work')) open.set(e, this.veil(e.querySelector('.shot'))); sight.observe(e); });
     this.stopReveal = () => { sight.disconnect(); timers.forEach(clearTimeout); };
   }
-  // картинка закрыта стеклянными пикселями; когда до неё долистали, они пропадают от центра к краям, 15 кадров в секунду
-  glass(box) {
+  // картинка скрыта мягкими пикселями; когда до неё долистали, они тают от центра к краям: пиксель, размытие, резкость. 15 кадров в секунду
+  veil(box) {
     const film = box.querySelector('video'), face = film && film.parentElement; if (!face) return () => {};
     const w = face.offsetWidth, h = face.offsetHeight, cols = Math.max(8, Math.round(w / 47.5)), rows = Math.max(1, Math.round(h * cols / w)), s = w / cols, v = h / rows, k = Math.min(2, window.devicePixelRatio || 1), SUB = 3;
     const c = document.createElement('canvas'), g = c.getContext('2d'), soft = document.createElement('canvas'), t = soft.getContext('2d'), flat = document.createElement('canvas'), m = flat.getContext('2d'); c.className = 'px'; c.setAttribute('aria-hidden', 'true'); c.width = w * k; c.height = h * k; g.scale(k, k);
     soft.width = cols * SUB; soft.height = rows * SUB; t.imageSmoothingQuality = 'high'; t.fillStyle = '#ededf0'; t.fillRect(0, 0, soft.width, soft.height); flat.width = cols; flat.height = rows; m.imageSmoothingQuality = 'high'; const mix = () => m.drawImage(soft, 0, 0, cols, rows); mix(); face.append(c);
-    const WAVE = 6, FADE = [0.82, 0.5, 0.2], when = Array.from({ length: cols * rows }, (_, n) => { const x = n % cols, y = Math.floor(n / cols), d = Math.hypot((x + 0.5) / cols * 2 - 1, (y + 0.5) / rows * 2 - 1) / 1.33, r = Math.abs(Math.sin(x * 12.9898 + y * 78.233) * 43758.5453) % 1; return Math.round(Math.min(1, d * 0.84 + r * 0.16) * WAVE); });
-    const tile = (x, y, age) => {
-      // уходя, плитка светлеет и чуть сжимается
-      const pad = age < 0 ? 0 : age * 2.5, X = Math.round(x * s) + pad, Y = Math.round(y * v) + pad, W = Math.round((x + 1) * s) - X - pad, H = Math.round((y + 1) * v) - Y - pad, zoom = 1.9, q = SUB * zoom, sx = Math.max(0, Math.min(soft.width - q, x * SUB - (q - SUB) / 2)), sy = Math.max(0, Math.min(soft.height - q, y * SUB - (q - SUB) / 2));
-      const a = age < 0 ? 1 : FADE[age]; g.globalAlpha = a; g.imageSmoothingEnabled = false; g.drawImage(flat, x, y, 1, 1, X, Y, W, H); g.imageSmoothingEnabled = true;
-      g.globalAlpha = a * 0.38; g.drawImage(soft, sx, sy, q, q, X, Y, W, H); g.globalAlpha = a; // цвет пикселя и поверх него преломление, как в стекле
-      const shine = g.createLinearGradient(X, Y, X + W, Y + H); shine.addColorStop(0, `rgba(255,255,255,${age < 0 ? 0.34 : 0.5})`); shine.addColorStop(0.45, 'rgba(255,255,255,.07)'); shine.addColorStop(1, 'rgba(255,255,255,.2)'); g.fillStyle = shine; g.fillRect(X, Y, W, H);
-      g.fillStyle = 'rgba(255,255,255,.5)'; g.fillRect(X, Y, W, 1); g.fillRect(X, Y, 1, H); g.fillStyle = 'rgba(20,20,30,.1)'; g.fillRect(X, Y + H - 1, W, 1); g.fillRect(X + W - 1, Y, 1, H); g.globalAlpha = 1;
+    const WAVE = 6, FADE = [0.62, 0.36, 0.15], END = WAVE + 4, when = Array.from({ length: cols * rows }, (_, n) => { const x = n % cols, y = Math.floor(n / cols), d = Math.hypot((x + 0.5) / cols * 2 - 1, (y + 0.5) / rows * 2 - 1) / 1.33, r = Math.abs(Math.sin(x * 12.9898 + y * 78.233) * 43758.5453) % 1; return Math.round(Math.min(1, d * 0.8 + r * 0.2) * WAVE); });
+    const draw = (f) => {
+      g.clearRect(0, 0, w, h); g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high'; g.drawImage(soft, 0, 0, w, h);
+      // размытие расходится следом за пикселями, с широким мягким краем
+      if (f > 0) { const p = f / END, far = p * 2.5; g.save(); g.globalCompositeOperation = 'destination-out'; g.translate(w / 2, h / 2); g.scale(w / 2, h / 2); const hole = g.createRadialGradient(0, 0, Math.max(0, far - 1.05), 0, 0, far); hole.addColorStop(0, '#000'); hole.addColorStop(0.5, 'rgba(0,0,0,.6)'); hole.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = hole; g.fillRect(-1, -1, 2, 2); g.restore(); }
+      g.imageSmoothingEnabled = false;
+      when.forEach((at, n) => { const age = f - at; if (age >= FADE.length) return; const x = n % cols, y = Math.floor(n / cols), X = Math.round(x * s), Y = Math.round(y * v); g.globalAlpha = age < 0 ? 0.8 : FADE[age]; g.drawImage(flat, x, y, 1, 1, X, Y, Math.round((x + 1) * s) - X, Math.round((y + 1) * v) - Y); });
+      g.globalAlpha = 1;
     };
-    const draw = (f) => { g.clearRect(0, 0, w, h); when.forEach((at, n) => { const age = f - at; if (age < FADE.length) tile(n % cols, Math.floor(n / cols), age); }); };
     let last = -1, from = 0; draw(-1);
     const pic = new Image(); pic.onload = () => { t.drawImage(pic, 0, 0, soft.width, soft.height); mix(); if (!from) draw(-1); }; pic.src = film.poster;
-    const step = (now) => { if (!c.isConnected) return; const f = Math.max(0, Math.floor((now - from) / 1000 * 15)); if (f !== last) { last = f; if (f >= WAVE + FADE.length) return c.remove(); draw(f); } requestAnimationFrame(step); };
+    const step = (now) => { if (!c.isConnected) return; const f = Math.max(0, Math.floor((now - from) / 1000 * 15)); if (f !== last) { last = f; if (f >= END) return c.remove(); draw(f); } requestAnimationFrame(step); };
     return () => { from = performance.now(); requestAnimationFrame(step); };
   }
   stopReveal = () => {};

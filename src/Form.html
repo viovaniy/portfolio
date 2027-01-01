@@ -133,7 +133,7 @@ class Form extends Component {
   CONTACT = [/^[^\s@]+@[^\s@]+\.[^\s@]+$/, /^@?[A-Za-z][A-Za-z0-9_]{4,31}$/];
   settle(key) {
     const v = this.state[key], ok = this.good(key, v), was = this.state.done[key];
-    if (ok && was !== v) this.sweep(this.els[key], v);
+    if (ok && was !== v) { this.sweep(this.els[key], v); this.wave(v.slice(0, 40), 0.9); }
     if (was !== (ok ? v : '')) this.setState({ done: { ...this.state.done, [key]: ok ? v : '' } });
   }
   sweep(el, text) {
@@ -227,10 +227,8 @@ class Form extends Component {
   point = (e) => { if (e.pointerType === 'mouse') this.want = this.spot(e); };
   leave = () => { this.want = null; };
   tap = (e) => { const p = this.spot(e); this.wave(this.state.name, 1.25, p.x / this.w, p.y / this.h); };
-  react(key, value) {
-    const typed = key === 'name' || key === 'contact' || key === 'project' || key === 'budget';
-    this.wave(typed ? value.slice(-14) : value, typed ? 0.45 : 0.9);
-  }
+  // пока печатают, закат спокоен: волна идёт, когда поле заполнено (settle) или выбран вариант
+  react(key, value) { if (key === 'kind' || key === 'time') this.wave(value, 0.9); }
   wave(text, power, x = 0.5, y = 0.5) {
     if (!this.calm || this.calm.matches) return;
     this.waves.push({ text: (text || '').replace(/\s/g, ''), power, x, y, at: performance.now() });
