@@ -178,7 +178,7 @@ class Home extends Component {
     this.seen = new IntersectionObserver(([e]) => { this.shown = e.isIntersecting; this.play(); });
     this.seen.observe(this.hero);
     // на телефоне отмечен тот этап, что сейчас посередине экрана
-    this.stepsSight = new IntersectionObserver((list) => list.forEach((e) => e.target.toggleAttribute('data-on', e.isIntersecting)), { rootMargin: '-50% 0px -50% 0px' });
+    this.stepsSight = new IntersectionObserver((list) => list.forEach((e) => e.target.toggleAttribute('data-on', e.isIntersecting)), { root: document, rootMargin: '-50% 0px -50% 0px' });
     document.querySelectorAll('.steps li').forEach((li) => this.stepsSight.observe(li));
     window.addEventListener('pointermove', this.point);
     document.documentElement.addEventListener('pointerleave', this.leave);
