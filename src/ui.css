@@ -45,19 +45,32 @@
 @media(hover:hover){.bx.ok .in:hover:not(:focus){box-shadow:inset 0 0 0 1px #e08a8f}}
 .in:-webkit-autofill{-webkit-text-fill-color:#1d1d1f;transition:background-color 99999s,box-shadow .14s}
 @media(prefers-reduced-motion:reduce){.bx.ok .in:not(:focus){animation:none}.bx.ok path{transition:none}}
-/* появление при прокрутке: заголовок выезжает из-под строки, картинка открывается горизонтальными полосами, как облака, текст подтягивается */
-@property --rh{syntax:"<length>";inherits:false;initial-value:14px}
-@keyframes lift{from{opacity:0;translate:0 22px}}
+/* появление при прокрутке. Картинки открываются квадратами (см. pixels), текст плавно выходит снизу из прогрессивного размытия: верх уже резкий, низ ещё мягкий.
+   How I work движется покадрово, 15 кадров в секунду: линия доходит до этапа, этап встаёт на место, потом следующий */
+@property --pb{syntax:"<percentage>";inherits:true;initial-value:130%}
+@keyframes lift{from{opacity:0;translate:0 26px}}
 @keyframes line{from{translate:0 100%;clip-path:inset(0 0 100% 0)}to{translate:0 0;clip-path:inset(0 0 -15% 0)}}
-@keyframes slats{from{--rh:0px}}
+@keyframes rise{from{translate:0 90px}}
+@keyframes haze{from{opacity:0;translate:0 26px;filter:blur(10px)}}
+figure[data-rv=in] figcaption{animation:haze 1s calc(var(--d) + 260ms) cubic-bezier(.2,.75,.2,1) backwards}
+.shot,figure{position:relative}.px{position:absolute;z-index:4;pointer-events:none}
+@keyframes show{from{opacity:0}}
+@keyframes clear{from{--pb:-70%}}
+@keyframes reach{0%{clip-path:inset(-9px 100% -9px -9px)}25%{clip-path:inset(-9px 75% -9px -9px)}50%{clip-path:inset(-9px 50% -9px -9px)}75%{clip-path:inset(-9px 25% -9px -9px)}100%{clip-path:inset(-9px -9px -9px -9px)}}
 @keyframes sweep{from{clip-path:inset(-9px 100% -9px -9px)}to{clip-path:inset(-9px -9px -9px -9px)}}
 [data-rv=wait]{opacity:0}
-[data-rv=in]{--d:calc(var(--i,0)*80ms)}
-h2[data-rv=in]{animation:line .6s var(--d) cubic-bezier(.22,1,.36,1) backwards}
-.work[data-rv=in] .shot,.stage[data-rv=in],figure[data-rv=in] img{-webkit-mask-image:repeating-linear-gradient(#000 0 var(--rh),#0000 var(--rh) 14px);mask-image:repeating-linear-gradient(#000 0 var(--rh),#0000 var(--rh) 14px);animation:slats .67s var(--d) steps(10) backwards}
-.work[data-rv=in] .top,.work[data-rv=in] .end,form>[data-rv=in],figure[data-rv=in] figcaption,.lead[data-rv=in],.steps li[data-rv=in]>*{animation:lift .6s var(--d) cubic-bezier(.22,1,.36,1) backwards}
-.work[data-rv=in] .top{animation-delay:calc(var(--d) + 90ms)}.work[data-rv=in] .end,.steps li[data-rv=in]>p{animation-delay:calc(var(--d) + 170ms)}
-.steps[data-rv=in]{animation:sweep .9s cubic-bezier(.45,0,.2,1) backwards}
-@media(max-width:980px){.steps[data-rv=in]{animation:none}.steps li[data-rv=in]{animation:sweep .7s var(--d) cubic-bezier(.45,0,.2,1) backwards}}
+:root{--m:24px}@media(max-width:860px){:root{--m:16px}}
+[data-rv=in]{--d:calc(var(--i,0)*110ms)}
+h2[data-rv=in]{animation:line .9s var(--d) cubic-bezier(.22,1,.36,1) backwards}
+form>[data-rv=in],.lead[data-rv=in]{animation:lift .9s var(--d) cubic-bezier(.22,1,.36,1) backwards}
+:is(.work[data-rv=in] .say,.stage[data-rv=in]){position:relative;animation:rise 1.3s var(--d) cubic-bezier(.2,.75,.2,1) backwards,show .7s var(--d) cubic-bezier(.4,0,.4,1) backwards,clear 1.3s var(--d) cubic-bezier(.35,.1,.3,1) backwards}
+.work[data-rv=in] .say{--d:calc(var(--i,0)*110ms + 160ms);background:#fff;box-shadow:0 0 0 var(--m) #fff}
+:is(.work[data-rv=in] .say,.stage[data-rv=in])::before,:is(.work[data-rv=in] .say,.stage[data-rv=in])::after{content:"";position:absolute;inset:calc(var(--m)*-1);z-index:3;pointer-events:none;-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);-webkit-mask-image:linear-gradient(#0000 var(--pb),#000 calc(var(--pb) + 45%));mask-image:linear-gradient(#0000 var(--pb),#000 calc(var(--pb) + 45%))}
+:is(.work[data-rv=in] .say,.stage[data-rv=in])::after{-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px);-webkit-mask-image:linear-gradient(#0000 calc(var(--pb) + 20%),#000 calc(var(--pb) + 75%));mask-image:linear-gradient(#0000 calc(var(--pb) + 20%),#000 calc(var(--pb) + 75%))}
+.steps{--hand:linear(0.000 0.00% 7.14%,0.355 7.14% 14.29%,0.618 14.29% 21.43%,0.797 21.43% 28.57%,0.910 28.57% 35.71%,0.975 35.71% 42.86%,1.008 42.86% 50.00%,1.022 50.00% 57.14%,1.024 57.14% 64.29%,1.022 64.29% 71.43%,1.017 71.43% 78.57%,1.012 78.57% 85.71%,1.008 85.71% 92.86%,1.000 92.86% 100.00%);--draw:linear(0.074 0.00% 16.67%,0.259 16.67% 33.33%,0.500 33.33% 50.00%,0.741 50.00% 66.67%,0.926 66.67% 83.33%,1.000 83.33% 100.00%)}
+.steps[data-rv=in]{animation:reach 1.6s var(--draw) backwards}
+.steps li[data-rv=in]{--d:calc(120ms + var(--i,0)*400ms)}
+.steps li[data-rv=in]>*{animation:lift .933s var(--d) var(--hand) backwards}.steps li[data-rv=in]>p{animation-delay:calc(var(--d) + 200ms)}
+@media(max-width:980px){.steps[data-rv=in]{animation:none}.steps li[data-rv=in]{--d:calc(var(--i,0)*400ms);animation:sweep .8s var(--d) var(--draw) backwards}.steps li[data-rv=in]>h3{animation-delay:calc(var(--d) + 200ms)}.steps li[data-rv=in]>p{animation-delay:calc(var(--d) + 400ms)}}
 @media(prefers-reduced-motion:no-preference){.hi1{animation:line .7s .05s cubic-bezier(.22,1,.36,1) backwards}.hi2{animation:lift .6s .2s cubic-bezier(.22,1,.36,1) backwards}.hi3{animation:lift .6s .3s cubic-bezier(.22,1,.36,1) backwards}}
 @media print{[data-rv]{opacity:1!important}}
