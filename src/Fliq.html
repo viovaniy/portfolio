@@ -125,34 +125,10 @@ class Fliq extends Component {
     const root = document.scrollingElement || document.documentElement; if (calm || (!box && root.scrollHeight <= window.innerHeight + 4)) return;
     const list = [...page.querySelectorAll('main h2, .lead, figure')].filter((e) => e.getBoundingClientRect().top > window.innerHeight - 40);
     const need = (e) => e.matches('.steps, .steps li') ? 0.4 : e.matches('.work, figure') ? 0.12 : 0; // сколько должно быть видно, чтобы начать
-    const show = (e, i) => { sight.unobserve(e); e.style.setProperty('--i', Math.min(i, 8)); e.dataset.rv = 'in'; if (e.matches('.work, figure')) this.pixels(e.querySelector('.shot') || e, Math.min(i, 8) * 110); timers.push(setTimeout(() => { delete e.dataset.rv; e.style.removeProperty('--i'); }, 3600)); };
+    const show = (e, i) => { sight.unobserve(e); e.style.setProperty('--i', Math.min(i, 8)); e.dataset.rv = 'in'; timers.push(setTimeout(() => { delete e.dataset.rv; e.style.removeProperty('--i'); }, 3600)); };
     const sight = new IntersectionObserver((seen) => { let i = 0; seen.forEach((s) => { if (s.isIntersecting && s.intersectionRatio >= need(s.target)) show(s.target, i++); else if (s.boundingClientRect.bottom < 0) { sight.unobserve(s.target); delete s.target.dataset.rv; } }); }, { rootMargin: '0px 0px -60px 0px', threshold: [0, 0.12, 0.4] });
     list.forEach((e) => { e.dataset.rv = 'wait'; sight.observe(e); });
     this.stopReveal = () => { sight.disconnect(); timers.forEach(clearTimeout); };
-  }
-  // картинка открывается сверху вниз квадратами: пусто, потом крупный розоватый пиксель, потом розовый тает и остаётся она сама; 15 кадров в секунду
-  pixels(box, wait) {
-    const pic = box.querySelector('img, .win, video'), film = pic && pic.tagName === 'VIDEO', face = film ? pic.parentElement : pic; if (!face) return;
-    const a = box.getBoundingClientRect(), b = face.getBoundingClientRect(), zoom = a.width / box.offsetWidth || 1, w = Math.round(b.width / zoom), h = Math.round(b.height / zoom), cols = Math.max(8, Math.round(w / 47.5)), s = w / cols, rows = Math.max(1, Math.round(h / s)), v = h / rows, k = Math.min(2, window.devicePixelRatio || 1);
-    const c = document.createElement('canvas'), g = c.getContext('2d'), tiny = document.createElement('canvas'), t = tiny.getContext('2d'); c.className = 'px'; c.setAttribute('aria-hidden', 'true'); c.width = w * k; c.height = h * k; g.scale(k, k);
-    c.style.cssText = `left:${(b.left - a.left) / zoom}px;top:${(b.top - a.top) / zoom}px;width:${w}px;height:${h}px`; g.fillStyle = '#fff'; g.fillRect(0, 0, w, h); box.append(c);
-    tiny.width = cols; tiny.height = rows; t.imageSmoothingQuality = 'high'; t.fillStyle = '#ededf0'; t.fillRect(0, 0, cols, rows);
-    const blush = () => { t.globalAlpha = 0.62; t.fillStyle = '#f08f97'; t.fillRect(0, 0, cols, rows); t.globalAlpha = 1; }; blush();
-    const ink = (i) => { if (i.complete && i.naturalWidth) { t.drawImage(i, 0, 0, cols, rows); blush(); } };
-    if (film && pic.poster) { const i = new Image(); i.onload = () => ink(i); i.src = pic.poster; } else if (pic.tagName === 'IMG') ink(pic);
-    // у каждого квадрата свой кадр: волна идёт сверху, край у неё рваный
-    const from = performance.now() + wait, WAVE = 11, FADE = [1, 0.86, 0.6, 0.34, 0.14], when = Array.from({ length: cols * rows }, (_, n) => { const x = n % cols, y = Math.floor(n / cols), r = Math.abs(Math.sin(x * 12.9898 + y * 78.233) * 43758.5453) % 1; return Math.round(((y + 0.5) / rows * 0.64 + r * 0.36) * WAVE); });
-    let last = -1;
-    const step = (now) => {
-      if (!c.isConnected) return; const f = Math.floor((now - from) / 1000 * 15); if (f < 0 || f === last) return requestAnimationFrame(step); last = f;
-      g.fillStyle = '#fff'; g.clearRect(0, 0, w, h); g.imageSmoothingEnabled = false;
-      when.forEach((at, n) => {
-        const age = f - at; if (age >= FADE.length) return; const x = n % cols, y = Math.floor(n / cols), X = Math.floor(x * s), Y = Math.floor(y * v), W = Math.ceil((x + 1) * s) - X, H = Math.ceil((y + 1) * v) - Y;
-        g.clearRect(X, Y, W, H); if (age < 0) return g.fillRect(X, Y, W, H); g.globalAlpha = FADE[age]; g.drawImage(tiny, x, y, 1, 1, X, Y, W, H); g.globalAlpha = 1;
-      });
-      if (f < WAVE + FADE.length) requestAnimationFrame(step); else c.remove();
-    };
-    requestAnimationFrame(step);
   }
   stopReveal = () => {};
   state = { still: false };

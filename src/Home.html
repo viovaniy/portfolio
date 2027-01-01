@@ -155,7 +155,7 @@ class Home extends Component {
     const root = document.scrollingElement || document.documentElement; if (calm || (!box && root.scrollHeight <= window.innerHeight + 4)) return;
     const list = [...page.querySelectorAll('main h2, .work, .steps, .steps li, #request form > :not(.hp), .stage')].filter((e) => e.getBoundingClientRect().top > window.innerHeight - 40);
     const need = (e) => e.matches('.steps, .steps li') ? 0.4 : e.matches('.work, figure') ? 0.12 : 0; // сколько должно быть видно, чтобы начать
-    const show = (e, i) => { sight.unobserve(e); e.style.setProperty('--i', Math.min(i, 8)); e.dataset.rv = 'in'; if (e.matches('.work, figure')) this.pixels(e.querySelector('.shot') || e, Math.min(i, 8) * 110); timers.push(setTimeout(() => { delete e.dataset.rv; e.style.removeProperty('--i'); }, 3600)); };
+    const show = (e, i) => { sight.unobserve(e); e.style.setProperty('--i', Math.min(i, 8)); e.dataset.rv = 'in'; if (e.matches('.work')) this.pixels(e.querySelector('.shot'), Math.min(i, 8) * 110); timers.push(setTimeout(() => { delete e.dataset.rv; e.style.removeProperty('--i'); }, 3600)); };
     const sight = new IntersectionObserver((seen) => { let i = 0, steps = 0; seen.forEach((s) => { if (s.isIntersecting && s.intersectionRatio >= need(s.target)) show(s.target, s.target.matches('.steps li') ? steps++ : s.target.matches('.steps, .stage') ? 0 : i++); else if (s.boundingClientRect.bottom < 0) { sight.unobserve(s.target); delete s.target.dataset.rv; } }); }, { rootMargin: '0px 0px -60px 0px', threshold: [0, 0.12, 0.4] });
     list.forEach((e) => { e.dataset.rv = 'wait'; sight.observe(e); });
     this.stopReveal = () => { sight.disconnect(); timers.forEach(clearTimeout); };
