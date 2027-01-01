@@ -137,24 +137,24 @@ class Home extends Component {
     const page = this.bar.parentElement, timers = [], calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let box = page; while (box && !(box.scrollHeight > box.clientHeight + 4 && /auto|scroll/.test(getComputedStyle(box).overflowY))) box = box.parentElement;
     const root = document.scrollingElement || document.documentElement; if (calm || (!box && root.scrollHeight <= window.innerHeight + 4)) return;
-    const list = [...page.querySelectorAll('main h2, .work, .steps, .steps li, #request form > :not(.hp), .stage')].filter((e) => { const b = e.getBoundingClientRect(); return b.top + (e.matches('.work') ? b.height / 2 : 40) > window.innerHeight; }), open = new Map();
-    const need = (e) => e.matches('.steps, .steps li') ? 0.4 : e.matches('.work') ? Math.min(0.55, 0.6 * window.innerHeight / (e.offsetHeight || 1)) : 0; // сколько должно быть видно, чтобы начать
+    const list = [...page.querySelectorAll('main h2, .work, .steps, .steps li, #request form > :not(.hp), .stage')].filter((e) => { const b = e.getBoundingClientRect(); return b.top + (e.matches('.work') ? 120 : 40) > window.innerHeight; }), open = new Map();
+    const need = (e) => e.matches('.steps, .steps li') ? 0.4 : e.matches('.work') ? 0.15 : 0; // сколько должно быть видно, чтобы начать
     const show = (e, i) => { sight.unobserve(e); e.style.setProperty('--i', Math.min(i, 8)); e.dataset.rv = 'in'; if (open.has(e)) open.get(e)(); timers.push(setTimeout(() => { delete e.dataset.rv; e.style.removeProperty('--i'); }, 3600)); };
     const sight = new IntersectionObserver((seen) => { let i = 0, steps = 0; seen.forEach((s) => { if (s.isIntersecting && s.intersectionRatio >= need(s.target)) show(s.target, s.target.matches('.steps li') ? steps++ : s.target.matches('.steps, .stage') ? 0 : i++); else if (s.boundingClientRect.bottom < 0) { show(s.target, 0); } }); }, { rootMargin: '0px 0px -60px 0px', threshold: Array.from({ length: 21 }, (_, i) => i / 20) });
     list.forEach((e) => { e.dataset.rv = 'wait'; if (e.matches('.work')) open.set(e, this.veil(e.querySelector('.shot'))); sight.observe(e); });
     this.stopReveal = () => { sight.disconnect(); timers.forEach(clearTimeout); };
   }
-  // картинка скрыта мягкими пикселями; когда до неё долистали, они тают от центра к краям: пиксель, размытие, резкость. 15 кадров в секунду
+  // картинка скрыта мягкими пикселями; как только она показалась снизу, они тают сверху вниз: пиксель, размытие, резкость. 15 кадров в секунду
   veil(box) {
     const film = box.querySelector('video'), face = film && film.parentElement; if (!face) return () => {};
     const w = face.offsetWidth, h = face.offsetHeight, cols = Math.max(8, Math.round(w / 47.5)), rows = Math.max(1, Math.round(h * cols / w)), s = w / cols, v = h / rows, k = Math.min(2, window.devicePixelRatio || 1), SUB = 3;
     const c = document.createElement('canvas'), g = c.getContext('2d'), soft = document.createElement('canvas'), t = soft.getContext('2d'), flat = document.createElement('canvas'), m = flat.getContext('2d'); c.className = 'px'; c.setAttribute('aria-hidden', 'true'); c.width = w * k; c.height = h * k; g.scale(k, k);
     soft.width = cols * SUB; soft.height = rows * SUB; t.imageSmoothingQuality = 'high'; t.fillStyle = '#ededf0'; t.fillRect(0, 0, soft.width, soft.height); flat.width = cols; flat.height = rows; m.imageSmoothingQuality = 'high'; const mix = () => m.drawImage(soft, 0, 0, cols, rows); mix(); face.append(c);
-    const WAVE = 6, FADE = [0.62, 0.36, 0.15], END = WAVE + 4, when = Array.from({ length: cols * rows }, (_, n) => { const x = n % cols, y = Math.floor(n / cols), d = Math.hypot((x + 0.5) / cols * 2 - 1, (y + 0.5) / rows * 2 - 1) / 1.33, r = Math.abs(Math.sin(x * 12.9898 + y * 78.233) * 43758.5453) % 1; return Math.round(Math.min(1, d * 0.8 + r * 0.2) * WAVE); });
+    const WAVE = 6, FADE = [0.62, 0.36, 0.15], END = WAVE + 4, when = Array.from({ length: cols * rows }, (_, n) => { const x = n % cols, y = Math.floor(n / cols), d = (y + 0.5) / rows, r = Math.abs(Math.sin(x * 12.9898 + y * 78.233) * 43758.5453) % 1; return Math.round(Math.min(1, d * 0.8 + r * 0.2) * WAVE); });
     const draw = (f) => {
       g.clearRect(0, 0, w, h); g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high'; g.drawImage(soft, 0, 0, w, h);
       // размытие расходится следом за пикселями, с широким мягким краем
-      if (f > 0) { const p = f / END, far = p * 2.5; g.save(); g.globalCompositeOperation = 'destination-out'; g.translate(w / 2, h / 2); g.scale(w / 2, h / 2); const hole = g.createRadialGradient(0, 0, Math.max(0, far - 1.05), 0, 0, far); hole.addColorStop(0, '#000'); hole.addColorStop(0.5, 'rgba(0,0,0,.6)'); hole.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = hole; g.fillRect(-1, -1, 2, 2); g.restore(); }
+      if (f > 0) { const far = f / END * 2 * h, hole = g.createLinearGradient(0, far - h, 0, far); hole.addColorStop(0, '#000'); hole.addColorStop(0.5, 'rgba(0,0,0,.6)'); hole.addColorStop(1, 'rgba(0,0,0,0)'); g.globalCompositeOperation = 'destination-out'; g.fillStyle = hole; g.fillRect(0, 0, w, h); g.globalCompositeOperation = 'source-over'; }
       g.imageSmoothingEnabled = false;
       when.forEach((at, n) => { const age = f - at; if (age >= FADE.length) return; const x = n % cols, y = Math.floor(n / cols), X = Math.round(x * s), Y = Math.round(y * v); g.globalAlpha = age < 0 ? 0.8 : FADE[age]; g.drawImage(flat, x, y, 1, 1, X, Y, Math.round((x + 1) * s) - X, Math.round((y + 1) * v) - Y); });
       g.globalAlpha = 1;
