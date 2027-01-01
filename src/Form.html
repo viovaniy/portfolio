@@ -138,12 +138,14 @@ class Form extends Component {
   }
   sweep(el, text) {
     const c = el && el.parentNode.querySelector('canvas'); if (!c || !this.calm || this.calm.matches) return;
-    const w = el.offsetWidth, h = el.offsetHeight, k = Math.min(2, window.devicePixelRatio || 1), g = c.getContext('2d'), from = performance.now(), cw = 8, ch = 11, all = (text.replace(/\s/g, '') + this.RAMP).slice(0, 40);
+    const w = el.offsetWidth, h = el.offsetHeight, k = Math.min(2, window.devicePixelRatio || 1), g = c.getContext('2d'), from = performance.now(), cw = 8, beat = 1000 / 15, ch = 11, all = (text.replace(/\s/g, '') + this.RAMP).slice(0, 40);
     c.width = w * k; c.height = h * k; c.style.height = h + 'px'; g.setTransform(k, 0, 0, k, 0, 0); g.font = '700 12px ui-monospace, Menlo, Consolas, monospace'; g.textBaseline = 'top';
-    const id = c.turn = (c.turn || 0) + 1;
-    const step = (now) => {
+    const id = c.turn = (c.turn || 0) + 1; let last = -1;
+    const step = (at) => {
       if (c.turn !== id) return;
-      const t = Math.min(1, (now - from) / 760), x0 = (1 - (1 - t) ** 2) * (w + 130) - 10; g.clearRect(0, 0, w, h);
+      // 15 кадров в секунду, вся волна чуть больше полсекунды
+      const f = Math.max(0, Math.floor((at - from) / beat)), now = f * beat; if (f === last) return requestAnimationFrame(step); last = f;
+      const t = Math.min(1, now / 533), x0 = (1 - (1 - t) ** 2) * (w + 130) - 10; g.clearRect(0, 0, w, h);
       for (let y = 4, j = 0; y < h - 6; y += ch, j++) for (let x = 5, i = 0; x < w - 8; x += cw, i++) {
         const back = x0 - x + Math.sin(j * 1.7) * 9; if (back < 0 || back > 110) continue;
         const n = Math.abs(Math.sin(i * 12.9898 + j * 78.233 + Math.floor(now / 90)) * 43758.5453) % 1, a = 1 - back / 110; if (n > a * 1.05) continue;

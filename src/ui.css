@@ -39,8 +39,8 @@
 /* заполненное поле: закатный розовый, волна символов и галочка */
 .bx{position:relative;display:flex}.bx canvas{position:absolute;left:0;top:0;width:100%;pointer-events:none}
 .bx svg{position:absolute;right:14px;top:17px;pointer-events:none;opacity:0}.bx path{stroke-dasharray:18;stroke-dashoffset:18}
-.bx.ok .in{padding-right:42px}.bx.ok .in:not(:focus){background:linear-gradient(100deg,#fff1ea,#fde3dd) 0 0/100% 100% no-repeat #f6f6f7;box-shadow:inset 0 0 0 1px #efb9b0;animation:pour .62s cubic-bezier(.3,.7,.3,1)}
-.bx.ok svg{opacity:1}.bx.ok path{stroke-dashoffset:0;transition:stroke-dashoffset .34s .46s cubic-bezier(.22,1,.36,1)}
+.bx.ok .in{padding-right:42px}.bx.ok .in:not(:focus){background:linear-gradient(100deg,#fff1ea,#fde3dd) 0 0/100% 100% no-repeat #f6f6f7;box-shadow:inset 0 0 0 1px #efb9b0;animation:pour .4s steps(6)}
+.bx.ok svg{opacity:1}.bx.ok path{stroke-dashoffset:0;transition:stroke-dashoffset .2s .33s steps(3)}
 @keyframes pour{from{background-size:0 100%;box-shadow:inset 0 0 0 1px #c9c9ce}}
 @media(hover:hover){.bx.ok .in:hover:not(:focus){box-shadow:inset 0 0 0 1px #e08a8f}}
 .in:-webkit-autofill{-webkit-text-fill-color:#1d1d1f;transition:background-color 99999s,box-shadow .14s}
