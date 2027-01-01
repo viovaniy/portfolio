@@ -36,6 +36,7 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;font-o
 </div>
 </template>
 <script>
+import { lightButtons } from './glow.js';
 class Request extends Component {
   barRef = (el) => { this.bar = el; };
   startBar() {
@@ -77,7 +78,7 @@ class Request extends Component {
     if (!parts.length) mark(links.find((l) => l.dataset.go === bar.dataset.now), true); read();
     this.stopBar = () => { clearInterval(timer); watch.disconnect(); document.removeEventListener('scroll', read, { capture: true }); moves.forEach((k) => document.removeEventListener(k, free, { capture: true })); };
   }
-  componentDidMount() { this.startBar(); }
+  componentDidMount() { lightButtons(); this.startBar(); }
   componentWillUnmount() { this.stopBar(); }
   renderVals() { return { barRef: this.barRef, demo: Number(this.props?.demo) || 0 }; }
 }

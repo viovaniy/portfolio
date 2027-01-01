@@ -77,6 +77,7 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;font-o
 </div>
 </template>
 <script>
+import { lightButtons } from './glow.js';
 class Fliq extends Component {
   barRef = (el) => { this.bar = el; };
   startBar() {
@@ -132,7 +133,7 @@ class Fliq extends Component {
   }
   stopReveal = () => {};
   state = { still: false };
-  componentDidMount() { this.startBar(); this.startReveal(); document.addEventListener("touchstart", this.touch, { passive: true }); this.mq = window.matchMedia('(prefers-reduced-motion: reduce)'); this.on = () => this.setState({ still: this.mq.matches }); this.mq.addEventListener('change', this.on); this.on(); }
+  componentDidMount() { lightButtons(); this.startBar(); this.startReveal(); document.addEventListener("touchstart", this.touch, { passive: true }); this.mq = window.matchMedia('(prefers-reduced-motion: reduce)'); this.on = () => this.setState({ still: this.mq.matches }); this.mq.addEventListener('change', this.on); this.on(); }
   touch = () => {};
   componentWillUnmount() { this.stopBar(); this.stopReveal(); document.removeEventListener("touchstart", this.touch); this.mq.removeEventListener('change', this.on); }
   renderVals() { return { barRef: this.barRef }; }

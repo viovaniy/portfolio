@@ -117,6 +117,7 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;font-o
 </div>
 </template>
 <script>
+import { lightButtons } from './glow.js';
 import { sendBrief } from './brief.js';
 import { makeReel } from './reel.js';
 class Form extends Component {
@@ -291,7 +292,7 @@ class Form extends Component {
     g.globalAlpha = 1; g.fillStyle = '#97202e'; for (let i = 0; i < extra.length; i += 3) g.fillText(extra[i], extra[i + 1], extra[i + 2]);
   }
 
-  componentDidMount() { this.startSky(); if (this.state.quick) this.late = setTimeout(() => this.post(true), 60); document.addEventListener("touchstart", this.touch, { passive: true }); }
+  componentDidMount() { lightButtons(); this.startSky(); if (this.state.quick) this.late = setTimeout(() => this.post(true), 60); document.addEventListener("touchstart", this.touch, { passive: true }); }
   touch = () => {};
   componentWillUnmount() { this.stopSky(); document.removeEventListener("touchstart", this.touch); }
   put(key, value) {
