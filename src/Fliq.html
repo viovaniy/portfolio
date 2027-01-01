@@ -22,6 +22,12 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;font-o
 @media(max-width:620px){.bar{height:56px}.bi{gap:10px}.lg{font-size:17px}.nv{gap:15px;font-size:15px}}
 @media(prefers-reduced-motion:reduce){.gl,.nv a,.nv u{transition:none}}
 @media(prefers-reduced-transparency:reduce){.gl{background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none}}
+/* разделы кейса: над каждым полоса из символов, что рассыпается вправо */
+.part{padding-top:104px;display:flex;flex-direction:column}.rule{display:block;width:100%;height:33px;margin-bottom:36px}
+.pair{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:20px 48px}.lead{margin:0;max-width:25em;font-size:clamp(21px,2vw,28px);line-height:1.36;letter-spacing:-.018em;text-wrap:pretty}
+.frames{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:44px 24px;margin-top:40px}.frames figure{margin:0;display:flex;flex-direction:column;gap:14px}.frames img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:#f5f5f7}
+.frames figcaption{font-size:clamp(18px,1.5vw,21px);line-height:1.3;font-weight:500;letter-spacing:-.016em}
+@media(max-width:760px){.part{padding-top:80px}.rule{margin-bottom:28px}.pair{grid-template-columns:minmax(0,1fr)}.frames{grid-template-columns:minmax(0,1fr);gap:32px;margin-top:28px}.frames figure{gap:10px}.wide{display:none}}
 </style>
 <template>
 <div style="font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', Inter, 'Helvetica Neue', Arial, sans-serif; font-size: 17px; line-height: 1.5; color: #1d1d1f; background: #fff; overflow-x: clip"><header ref="{{ barRef }}" class="bar" data-now="work"><div class="gl"></div><div class="bi">
@@ -32,28 +38,35 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;font-o
 <main style="max-width: 1240px; margin: 0 auto; padding-left: 20px; padding-right: 20px; box-sizing: border-box; padding-top: 72px">
 <h1 style="margin: 0; font-size: clamp(44px, 6vw, 84px); line-height: 1; font-weight: 500; letter-spacing: -0.035em">Fliq</h1>
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px 48px; margin-top: 20px; margin-bottom: 40px">
-<p style="margin: 0; flex: 1 1 320px; max-width: 24em; font-size: 19px; color: #6e6e73">A launch film for a tool that turns a single prompt into AI product shots.</p>
+<p style="margin: 0; flex: 1 1 320px; max-width: 32em; font-size: 19px; color: #6e6e73; text-wrap: balance">A launch film for a tool that turns a single prompt into <br class="wide">AI product shots.</p>
 <dl style="margin: 0; display: flex; flex-wrap: wrap; gap: 16px 40px"><div style="display: flex; flex-direction: column"><dt style="color: #6e6e73">Type</dt><dd style="margin: 0">Launch film</dd></div><div style="display: flex; flex-direction: column"><dt style="color: #6e6e73">Length</dt><dd style="margin: 0">25 seconds</dd></div><div style="display: flex; flex-direction: column"><dt style="color: #6e6e73">Format</dt><dd style="margin: 0">1920 × 1080</dd></div></dl>
 </div>
 <dc-import name="Player"></dc-import>
-<section style="display: flex; flex-wrap: wrap; gap: 16px 48px; padding-top: 96px">
-<h2 style="margin: 0; font-size: clamp(30px, 3.33vw, 48px); line-height: 1.08; font-weight: 500; letter-spacing: -0.035em; text-wrap: balance; flex: 1 1 280px">The task</h2>
-<p style="margin: 0; flex: 2 1 320px; font-size: 19px; color: #6e6e73">[Two or three sentences: what Fliq needed, who the film was for, and where it was shown.]</p>
-</section>
-<section style="padding-top: 96px; display: flex; flex-direction: column; gap: 32px">
-<h2 style="margin: 0; font-size: clamp(30px, 3.33vw, 48px); line-height: 1.08; font-weight: 500; letter-spacing: -0.035em; text-wrap: balance">Frame by frame</h2>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 32px 24px">
-<figure style="margin: 0; display: flex; flex-direction: column; gap: 10px"><img src="/assets/fliq-03.jpg" alt="Four scenes with the same orange can" style="display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 10px; background: #f5f5f7"><figcaption style="color: #6e6e73; font-size: 15px">0:03, the product appears everywhere</figcaption></figure>
-<figure style="margin: 0; display: flex; flex-direction: column; gap: 10px"><img src="/assets/fliq-07.jpg" alt="A prompt box with the product attached" style="display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 10px; background: #f5f5f7"><figcaption style="color: #6e6e73; font-size: 15px">0:07, one prompt</figcaption></figure>
-<figure style="margin: 0; display: flex; flex-direction: column; gap: 10px"><img src="/assets/fliq-09.jpg" alt="Orange can among leaves, with three scene previews" style="display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 10px; background: #f5f5f7"><figcaption style="color: #6e6e73; font-size: 15px">0:09, the first scene</figcaption></figure>
-<figure style="margin: 0; display: flex; flex-direction: column; gap: 10px"><img src="/assets/fliq-13.jpg" alt="The editor with a can on a desk" style="display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 10px; background: #f5f5f7"><figcaption style="color: #6e6e73; font-size: 15px">0:13, inside the editor</figcaption></figure>
-<figure style="margin: 0; display: flex; flex-direction: column; gap: 10px"><img src="/assets/fliq-19.jpg" alt="An orange cap in a phone layout" style="display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 10px; background: #f5f5f7"><figcaption style="color: #6e6e73; font-size: 15px">0:19, a new product</figcaption></figure>
-<figure style="margin: 0; display: flex; flex-direction: column; gap: 10px"><img src="/assets/fliq-21.jpg" alt="An orange cap on a shop counter" style="display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 10px; background: #f5f5f7"><figcaption style="color: #6e6e73; font-size: 15px">0:21, in the shop</figcaption></figure>
+<section class="part">
+<canvas class="rule" aria-hidden="true"></canvas>
+<div class="pair">
+<h2 style="margin: 0; font-size: clamp(30px, 3.33vw, 48px); line-height: 1.08; font-weight: 500; letter-spacing: -0.035em; text-wrap: balance">The task</h2>
+<p class="lead">Come up with a launch video for an AI platform that helps influencers and founders make realistic, high‑quality content in a few clicks.</p>
 </div>
 </section>
-<section style="display: flex; flex-wrap: wrap; gap: 16px 48px; padding-top: 96px">
-<h2 style="margin: 0; font-size: clamp(30px, 3.33vw, 48px); line-height: 1.08; font-weight: 500; letter-spacing: -0.035em; text-wrap: balance; flex: 1 1 280px">The result</h2>
-<p style="margin: 0; flex: 2 1 320px; font-size: 19px; color: #6e6e73">[What changed after the launch, or a short quote from the client.]</p>
+<section class="part">
+<canvas class="rule" aria-hidden="true"></canvas>
+<h2 style="margin: 0; font-size: clamp(30px, 3.33vw, 48px); line-height: 1.08; font-weight: 500; letter-spacing: -0.035em; text-wrap: balance">Frame by frame</h2>
+<div class="frames">
+<figure><img src="/assets/fliq-03.jpg" alt="Four scenes with the same orange can" width="1280" height="720"><figcaption>One can, four places</figcaption></figure>
+<figure><img src="/assets/fliq-07.jpg" alt="A prompt box with the product attached" width="1280" height="720"><figcaption>Everything starts with a prompt</figcaption></figure>
+<figure><img src="/assets/fliq-09.jpg" alt="Orange can among leaves, with three scene previews" width="1280" height="720"><figcaption>Scene one, outside</figcaption></figure>
+<figure><img src="/assets/fliq-13.jpg" alt="The editor with a can on a desk" width="1280" height="720"><figcaption>The editor up close</figcaption></figure>
+<figure><img src="/assets/fliq-19.jpg" alt="An orange cap in a phone layout" width="1280" height="720"><figcaption>Then a cap takes over</figcaption></figure>
+<figure><img src="/assets/fliq-21.jpg" alt="An orange cap on a shop counter" width="1280" height="720"><figcaption>The same cap, now in a shop</figcaption></figure>
+</div>
+</section>
+<section class="part">
+<canvas class="rule" aria-hidden="true"></canvas>
+<div class="pair">
+<h2 style="margin: 0; font-size: clamp(30px, 3.33vw, 48px); line-height: 1.08; font-weight: 500; letter-spacing: -0.035em; text-wrap: balance">The result</h2>
+<p class="lead">A finished launch video in a style that feels current. It helps new customers trust the product, and it’s ready to go out on different platforms.</p>
+</div>
 </section>
 <section style="padding-top: 128px; padding-bottom: 104px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 28px">
 <h2 style="margin: 0; font-size: clamp(30px, 3.33vw, 48px); line-height: 1.08; font-weight: 500; letter-spacing: -0.035em; text-wrap: balance">Have a product to show?</h2>
@@ -108,10 +121,43 @@ class Fliq extends Component {
     if (!parts.length) mark(links.find((l) => l.dataset.go === bar.dataset.now), true); read();
     this.stopBar = () => { clearInterval(timer); watch.disconnect(); document.removeEventListener('scroll', read, { capture: true }); moves.forEach((k) => document.removeEventListener(k, free, { capture: true })); };
   }
+  // разделы появляются один раз, когда до них долистали; то, что уже на экране, не трогаем
+  startReveal() {
+    const page = this.bar.parentElement, timers = [], calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let box = page; while (box && !(box.scrollHeight > box.clientHeight + 4 && /auto|scroll/.test(getComputedStyle(box).overflowY))) box = box.parentElement;
+    const root = document.scrollingElement || document.documentElement; if (calm || (!box && root.scrollHeight <= window.innerHeight + 4)) return;
+    const list = [...page.querySelectorAll('main h2, .lead, figure')].filter((e) => e.getBoundingClientRect().top > window.innerHeight - 40);
+    const show = (e, i) => { sight.unobserve(e); e.style.setProperty('--i', Math.min(i, 8)); e.dataset.rv = 'in'; timers.push(setTimeout(() => { delete e.dataset.rv; e.style.removeProperty('--i'); }, 2000)); };
+    const sight = new IntersectionObserver((seen) => { let i = 0; seen.forEach((s) => { if (s.isIntersecting) show(s.target, i++); else if (s.boundingClientRect.bottom < 0) { sight.unobserve(s.target); delete s.target.dataset.rv; } }); }, { rootMargin: '0px 0px -60px 0px' });
+    list.forEach((e) => { e.dataset.rv = 'wait'; sight.observe(e); });
+    this.stopReveal = () => { sight.disconnect(); timers.forEach(clearTimeout); };
+  }
+  stopReveal = () => {};
+  // полоса над разделом: плотная и красная у заголовка, вправо редеет до точек; символы меняются 15 раз в секунду, у курсора сгущаются
+  startRules() {
+    const all = [...this.bar.parentElement.querySelectorAll('.rule')], calm = window.matchMedia('(prefers-reduced-motion: reduce)'), RAMP = '.:-ivnoyaVNAOM@', INK = ['#b9b9bf', '#e08a8f', '#d4555c', '#c8323a'], on = new Map(); let raf = 0, last = -1, at = null;
+    const draw = (c, now) => {
+      const w = c.clientWidth, h = c.clientHeight, k = Math.min(2, window.devicePixelRatio || 1), g = c.getContext('2d'), s = all.indexOf(c), b = now ? c.getBoundingClientRect() : null, age = now ? (now - on.get(c)) / 800 : 2;
+      if (c.width !== Math.round(w * k)) { c.width = Math.round(w * k); c.height = h * k; } g.setTransform(k, 0, 0, k, 0, 0); g.clearRect(0, 0, w, h); g.font = '700 11px ui-monospace, Menlo, Consolas, monospace'; g.textBaseline = 'top';
+      for (let y = 0; y < 3; y++) for (let x = 0; x * 7 < w - 6; x++) {
+        const u = x * 7 / w; if (u > age * 1.1) break;
+        const r = Math.abs(Math.sin(x * 12.9898 + y * 78.233 + s * 9.1 + Math.floor((now / 130 + x * 3 + y * 5) / 9) * 3.7) * 43758.5453) % 1, hill = 0.5 + 0.5 * Math.sin(x * 0.085 + s * 2 + y * 0.5 + now / 2600);
+        let v = (1 - u) ** 1.7 * 0.85 + hill * 0.22 * (1 - u) + (r - 0.5) * 0.3 - (y === 1 ? 0 : 0.16); if (age < 1.3) v += Math.max(0, 0.5 - Math.abs(u - age) * 5);
+        if (b && at) { const d = Math.hypot(at.x - b.left - x * 7, at.y - b.top - y * 11 - 5); if (d < 80) v += (1 - d / 80) * 0.6; }
+        if (v < 0.03) { if (y !== 1) continue; v = 0; }
+        g.fillStyle = INK[Math.min(3, Math.floor(v * 5))]; g.fillText(RAMP[Math.min(14, Math.floor(v * 15))], x * 7, y * 11);
+      }
+    };
+    const loop = (now) => { const f = Math.floor(now / 1000 * 15); if (f !== last) { last = f; on.forEach((_, c) => draw(c, now)); } raf = on.size ? requestAnimationFrame(loop) : 0; };
+    const sight = new IntersectionObserver((l) => { l.forEach((e) => { if (calm.matches) return draw(e.target, 0); if (e.isIntersecting) on.set(e.target, e.target.seen ? -1e6 : performance.now()); else on.delete(e.target); e.target.seen = e.target.seen || e.isIntersecting; }); if (on.size && !raf) raf = requestAnimationFrame(loop); });
+    const size = new ResizeObserver(() => { if (calm.matches) all.forEach((c) => draw(c, 0)); }), move = (e) => { at = e.pointerType === 'mouse' ? { x: e.clientX, y: e.clientY } : null; };
+    all.forEach((c) => { sight.observe(c); size.observe(c); }); window.addEventListener('pointermove', move);
+    this.stopRules = () => { cancelAnimationFrame(raf); sight.disconnect(); size.disconnect(); window.removeEventListener('pointermove', move); };
+  }
   state = { still: false };
-  componentDidMount() { this.startBar(); document.addEventListener("touchstart", this.touch, { passive: true }); this.mq = window.matchMedia('(prefers-reduced-motion: reduce)'); this.on = () => this.setState({ still: this.mq.matches }); this.mq.addEventListener('change', this.on); this.on(); }
+  componentDidMount() { this.startBar(); this.startReveal(); this.startRules(); document.addEventListener("touchstart", this.touch, { passive: true }); this.mq = window.matchMedia('(prefers-reduced-motion: reduce)'); this.on = () => this.setState({ still: this.mq.matches }); this.mq.addEventListener('change', this.on); this.on(); }
   touch = () => {};
-  componentWillUnmount() { this.stopBar(); document.removeEventListener("touchstart", this.touch); this.mq.removeEventListener('change', this.on); }
+  componentWillUnmount() { this.stopBar(); this.stopReveal(); this.stopRules(); document.removeEventListener("touchstart", this.touch); this.mq.removeEventListener('change', this.on); }
   renderVals() { return { barRef: this.barRef }; }
 }
 </script>

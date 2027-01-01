@@ -45,3 +45,19 @@
 @media(hover:hover){.bx.ok .in:hover:not(:focus){box-shadow:inset 0 0 0 1px #e08a8f}}
 .in:-webkit-autofill{-webkit-text-fill-color:#1d1d1f;transition:background-color 99999s,box-shadow .14s}
 @media(prefers-reduced-motion:reduce){.bx.ok .in:not(:focus){animation:none}.bx.ok path{transition:none}}
+/* появление при прокрутке: заголовок выезжает из-под строки, картинка открывается горизонтальными полосами, как облака, текст подтягивается */
+@property --rh{syntax:"<length>";inherits:false;initial-value:14px}
+@keyframes lift{from{opacity:0;translate:0 22px}}
+@keyframes line{from{translate:0 100%;clip-path:inset(0 0 100% 0)}to{translate:0 0;clip-path:inset(0 0 -15% 0)}}
+@keyframes slats{from{--rh:0px}}
+@keyframes sweep{from{clip-path:inset(-9px 100% -9px -9px)}to{clip-path:inset(-9px -9px -9px -9px)}}
+[data-rv=wait]{opacity:0}
+[data-rv=in]{--d:calc(var(--i,0)*80ms)}
+h2[data-rv=in]{animation:line .6s var(--d) cubic-bezier(.22,1,.36,1) backwards}
+.work[data-rv=in] .shot,.stage[data-rv=in],figure[data-rv=in] img{-webkit-mask-image:repeating-linear-gradient(#000 0 var(--rh),#0000 var(--rh) 14px);mask-image:repeating-linear-gradient(#000 0 var(--rh),#0000 var(--rh) 14px);animation:slats .67s var(--d) steps(10) backwards}
+.work[data-rv=in] .top,.work[data-rv=in] .end,form>[data-rv=in],figure[data-rv=in] figcaption,.lead[data-rv=in],.steps li[data-rv=in]>*{animation:lift .6s var(--d) cubic-bezier(.22,1,.36,1) backwards}
+.work[data-rv=in] .top{animation-delay:calc(var(--d) + 90ms)}.work[data-rv=in] .end,.steps li[data-rv=in]>p{animation-delay:calc(var(--d) + 170ms)}
+.steps[data-rv=in]{animation:sweep .9s cubic-bezier(.45,0,.2,1) backwards}
+@media(max-width:980px){.steps[data-rv=in]{animation:none}.steps li[data-rv=in]{animation:sweep .7s var(--d) cubic-bezier(.45,0,.2,1) backwards}}
+@media(prefers-reduced-motion:no-preference){.hi1{animation:line .7s .05s cubic-bezier(.22,1,.36,1) backwards}.hi2{animation:lift .6s .2s cubic-bezier(.22,1,.36,1) backwards}.hi3{animation:lift .6s .3s cubic-bezier(.22,1,.36,1) backwards}}
+@media print{[data-rv]{opacity:1!important}}
