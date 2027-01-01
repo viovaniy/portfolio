@@ -4,7 +4,8 @@
 .pl video{display:block;width:100%;height:100%;object-fit:cover;cursor:pointer}
 .pl:fullscreen{border-radius:0;background:#000}.pl:fullscreen video{object-fit:contain}
 .br{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;gap:4px;padding:72px 12px 8px;opacity:0;transform:translateY(6px);transition:opacity .24s cubic-bezier(.22,1,.36,1),transform .24s cubic-bezier(.22,1,.36,1);pointer-events:none;background:linear-gradient(to top,rgba(16,16,18,.74),rgba(16,16,18,.55) 26%,rgba(16,16,18,.24) 58%,rgba(16,16,18,.07) 82%,transparent)}
-.up .br{opacity:1;transform:none}.up .br>*{pointer-events:auto}.pl.idle{cursor:none}.pl.idle video{cursor:none}
+.up .br{opacity:1;transform:none}.up .br>*{pointer-events:auto}.pl.idle,.pl.idle video,.pl.aim video{cursor:none}
+.cu{position:absolute;left:0;top:0;z-index:3;width:91px;height:91px;margin:-45.5px 0 0 -45.5px;pointer-events:none;opacity:0;transition:opacity .12s linear}.aim .cu,.wait .cu{opacity:1}.wait .cu{left:50%;top:50%}.idle .cu{opacity:0}@media(max-width:620px){.cu{width:72px;height:72px;margin:-36px 0 0 -36px}}
 .bt{flex:none;display:flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border:0;border-radius:8px;background:none;color:#fff;cursor:pointer;touch-action:manipulation;transition:transform .24s cubic-bezier(.22,1,.36,1),background-color .14s}
 .bt svg{display:block;width:22px;height:22px}.bt:active{transform:scale(.94);transition-duration:.14s}
 @media(hover:hover){.bt:hover{background:rgba(255,255,255,.16)}}
@@ -22,6 +23,7 @@
 <template>
 <div ref="{{ box }}" class="{{ cls }}" role="group" aria-label="Fliq launch film">
 <video ref="{{ vid }}" src="/assets/fliq.mp4" poster="/assets/fliq-poster.jpg" loop muted playsinline preload="metadata" aria-label="Fliq launch film: an orange can on a desk inside the product interface"></video>
+<canvas ref="{{ cur }}" class="cu" aria-hidden="true"></canvas>
 <div class="br">
 <button type="button" class="bt" data-do="play" aria-label="{{ playName }}"><sc-if value="{{ on }}"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M7 5h3.4v14H7zM13.6 5H17v14h-3.4z"></path></svg></sc-if><sc-if value="{{ noon }}"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M8 4.8v14.4L19.2 12z"></path></svg></sc-if></button>
 <span class="tm" ref="{{ clock }}">0:00 / 0:25</span>
@@ -33,42 +35,62 @@
 </template>
 <script>
 class Player extends Component {
-  state = { on: false, loud: false, full: false, up: false, idle: false, canFull: true };
-  box = (el) => { this.root = el; }; vid = (el) => { this.v = el; }; seek = (el) => { this.bar = el; }; clock = (el) => { this.time = el; };
+  state = { on: false, loud: false, full: false, up: false, idle: false, canFull: true, aim: false, fresh: true, touch: false };
+  cur = (el) => { this.cu = el; }; box = (el) => { this.root = el; }; vid = (el) => { this.v = el; }; seek = (el) => { this.bar = el; }; clock = (el) => { this.time = el; };
   componentDidMount() {
     const r = this.root, v = this.v, on = (el, ev, fn, o) => { el.addEventListener(ev, fn, o); this.off.push(() => el.removeEventListener(ev, fn, o)); };
-    this.off = []; this.held = false;
+    this.off = []; this.held = false; this.beat = 0;
     v.muted = true; v.loop = true; v.playsInline = true;
-    this.calm = window.matchMedia('(prefers-reduced-motion: reduce)'); this.held = this.calm.matches;
+    this.calm = window.matchMedia('(prefers-reduced-motion: reduce)');
     this.touchy = !window.matchMedia('(hover: hover)').matches;
-    this.setState({ up: this.held || this.touchy, canFull: !!(document.fullscreenEnabled || v.webkitEnterFullscreen) });
-    on(v, 'play', () => { this.setState({ on: true }); this.tick(); }); on(v, 'pause', () => { if (!this.drag) this.setState({ on: false }); if (this.held || this.touchy) this.show(); });
+    this.setState({ touch: this.touchy, up: false, canFull: !!(document.fullscreenEnabled || v.webkitEnterFullscreen) });
+    on(v, 'play', () => { this.setState({ on: true, fresh: false }); this.tick(); this.draw(); }); on(v, 'pause', () => { if (!this.drag) { this.setState({ on: false }); this.draw(); } if (this.held || this.touchy) this.show(); });
     on(v, 'loadedmetadata', this.ready); on(v, 'timeupdate', () => this.paint()); on(v, 'seeked', () => { if (this.next != null) { const t = this.next; this.next = null; v.currentTime = t; } });
-    // ролик играет, пока на нём курсор; на телефоне запускается касанием
-    on(r, 'pointerenter', (e) => { if (e.pointerType !== 'mouse') return; this.over = true; this.came = performance.now(); if (!this.calm.matches && !this.drag && v.paused) this.start(); });
-    on(r, 'pointermove', (e) => { if (e.pointerType === 'mouse') this.show(); }); on(r, 'pointerleave', (e) => { if (e.pointerType !== 'mouse') return; this.over = false; if (!this.drag) this.rested(); });
+    // вместо курсора над роликом кнопка из символов: нажатие запускает, второе ставит на паузу
+    const aim = (e) => {
+      if (e.pointerType !== 'mouse') return;
+      const b = r.getBoundingClientRect(), hit = e.target === v; if (hit) this.cu.style.transform = `translate3d(${e.clientX - b.left}px,${e.clientY - b.top}px,0)`;
+      if (hit !== this.state.aim) { this.setState({ aim: hit }); if (hit) this.live(); }
+      if (!this.state.fresh) this.show();
+    };
+    on(r, 'pointerenter', aim); on(r, 'pointermove', aim);
+    on(r, 'pointerleave', (e) => { if (e.pointerType !== 'mouse') return; this.setState({ aim: false }); this.hide(); });
     on(r, 'focusin', (e) => { if (e.target.matches(':focus-visible')) this.show(); }); on(r, 'focusout', (e) => { if (!r.contains(e.relatedTarget)) this.hide(); });
-    on(v, 'pointerup', (e) => { if (e.pointerType !== 'mouse' && !this.state.up) this.show(); else if (e.pointerType !== 'mouse' || v.paused || performance.now() - this.came > 350) this.toggle(); });
+    on(v, 'pointerup', (e) => { if (e.button) return; if (e.pointerType !== 'mouse' && !this.state.up && !v.paused) this.show(); else this.toggle(); });
     on(r, 'click', (e) => { const b = e.target.closest('[data-do]'); if (b) { this.show(); this[b.dataset.do](); } });
     on(r, 'keydown', this.keys); on(document, 'fullscreenchange', () => this.setState({ full: document.fullscreenElement === r }));
     // пока тянут ползунок, видео стоит, а потом продолжает с нового места
     on(this.bar, 'pointerdown', () => { this.drag = true; this.was = !v.paused; v.pause(); });
-    on(window, 'pointerup', (e) => { if (!this.drag) return; this.drag = false; if (e.pointerType === 'mouse' && !this.over) return this.rested(); if (this.was) this.start(); else this.setState({ on: false }); this.show(); });
+    on(window, 'pointerup', (e) => { if (!this.drag) return; this.drag = false; if (this.was) this.start(); else this.setState({ on: false }); this.show(); });
     on(this.bar, 'input', () => { this.go(Number(this.bar.value)); });
     this.seen = new IntersectionObserver(([e]) => { this.near = e.isIntersecting; if (this.near) v.preload = 'auto'; else v.pause(); }, { threshold: 0.25 }); this.seen.observe(r);
-    if (v.readyState) this.ready();
+    this.draw(); if (v.readyState) this.ready();
   }
-  componentWillUnmount() { this.off.forEach((f) => f()); this.seen.disconnect(); cancelAnimationFrame(this.raf); clearTimeout(this.rest); if (this.url) URL.revokeObjectURL(this.url); }
-  rested() { this.held = this.calm.matches; this.v.pause(); if (!this.held) this.setState({ on: false }); this.hide(); }
+  componentWillUnmount() { this.off.forEach((f) => f()); this.seen.disconnect(); cancelAnimationFrame(this.raf); clearTimeout(this.rest); clearInterval(this.pulse); if (this.url) URL.revokeObjectURL(this.url); }
+  // кнопка собрана на сетке 13 × 13: ступенчатый розовый круг, знак внутри из белых символов, символы вокруг мерцают 15 раз в секунду
+  live() { clearInterval(this.pulse); this.draw(); if (this.calm.matches) return; this.pulse = setInterval(() => { if (!this.state.aim) return clearInterval(this.pulse); if (this.state.idle) return; this.beat++; this.draw(); }, 1000 / 15); }
+  draw() {
+    const c = this.cu, n = 13, k = 7, q = Math.min(3, window.devicePixelRatio || 1), g = c.getContext('2d'), run = !this.v.paused, mix = (x, y, t) => { const s = Math.sin(x * 127.1 + y * 311.7 + t * 74.7) * 43758.5453; return s - Math.floor(s); };
+    if (c.width !== n * k * q) c.width = c.height = n * k * q;
+    g.setTransform(q, 0, 0, q, 0, 0); g.clearRect(0, 0, n * k, n * k); g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = '700 8.5px ui-monospace, Menlo, Consolas, monospace';
+    for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {
+      const dx = x - 6, dy = y - 6, d = Math.hypot(dx, dy); if (d > 6.4) continue;
+      const t = Math.floor(this.beat / 2 + mix(x, y, 0) * 9), m = mix(x, y, t), px = x * k, py = y * k, rim = d > 5.4;
+      const sign = run ? Math.abs(dy) <= 2 && (Math.abs(dx) === 1 || Math.abs(dx) === 2) : dx >= -2 && dx <= 4 - 2 * Math.abs(dy);
+      if (!rim) { g.fillStyle = sign ? '#fff' : `hsl(350 88% ${69 - dy * 1.2}%)`; g.fillRect(px, py, k, k); }
+      g.fillStyle = rim ? '#f0526e' : sign ? 'rgba(240,82,110,.34)' : `rgba(255,255,255,${(0.14 + m * 0.3).toFixed(2)})`;
+      g.fillText(sign ? '#' : ' .:-=+*%'[1 + Math.floor(m * 7)], px + k / 2, py + k / 2 + 0.5);
+    }
+  }
   start() { const p = this.v.play(); if (p) p.catch(() => {}); }
   ready = async () => {
     const v = this.v, s = v.seekable; this.bar.max = v.duration; this.paint();
     // если сервер не умеет отдавать кусками, перемотка работает только по скачанному файлу
     if (this.url || (s.length && s.end(s.length - 1) > 0)) return;
-    try { const f = await (await fetch(v.currentSrc)).blob(), t = v.currentTime; this.url = URL.createObjectURL(f); v.src = this.url; v.currentTime = t; if (this.over) this.start(); } catch (e) {}
+    try { const f = await (await fetch(v.currentSrc)).blob(), t = v.currentTime; this.url = URL.createObjectURL(f); v.src = this.url; v.currentTime = t; if (this.state.on) this.start(); } catch (e) {}
   };
   play() { this.toggle(); }
-  toggle() { const v = this.v; this.held = !v.paused; if (v.paused) this.start(); else v.pause(); }
+  toggle() { const v = this.v; this.held = !v.paused; if (v.paused) this.start(); else v.pause(); this.show(); }
   sound() { this.v.muted = !this.v.muted; this.setState({ loud: !this.v.muted }); }
   full() { const r = this.root; if (document.fullscreenElement) document.exitFullscreen(); else if (r.requestFullscreen) r.requestFullscreen().catch(() => {}); else this.v.webkitEnterFullscreen(); }
   go(t) { const v = this.v; t = Math.max(0, Math.min((v.duration || 25) - 0.05, t)); if (v.seeking) this.next = t; else v.currentTime = t; this.paint(t); }
@@ -78,7 +100,7 @@ class Player extends Component {
     else if (k === 'm') this.sound(); else if (k === 'f' && this.state.canFull) this.full(); else return;
     e.preventDefault();
   };
-  show() { clearTimeout(this.rest); if (!this.state.up || this.state.idle) this.setState({ up: true, idle: false }); this.rest = setTimeout(() => { if (!this.v.paused && !this.drag && !this.root.querySelector(':focus-visible')) this.setState({ up: false, idle: true }); }, 2600); }
+  show() { clearTimeout(this.rest); if (!this.state.up || this.state.idle) this.setState({ up: true, idle: false }); this.rest = setTimeout(() => { if (!this.v.paused && !this.drag && !this.root.querySelector(':focus-visible')) this.setState({ up: false, idle: true }); }, 1800); }
   hide() { clearTimeout(this.rest); if (!this.drag && !this.held && !this.root.querySelector(':focus-visible')) this.setState({ up: false, idle: false }); }
   tick = () => { cancelAnimationFrame(this.raf); if (this.v.paused) return; if (!this.drag) this.paint(); this.raf = requestAnimationFrame(this.tick); };
   paint(at) {
@@ -88,7 +110,7 @@ class Player extends Component {
   }
   renderVals() {
     const s = this.state;
-    return { box: this.box, vid: this.vid, seek: this.seek, clock: this.clock, cls: 'pl' + (s.up ? ' up' : '') + (s.idle ? ' idle' : ''), on: s.on, noon: !s.on, loud: s.loud, noloud: !s.loud, small: !s.full, nosmall: s.full, canFull: s.canFull, playName: s.on ? 'Pause' : 'Play', soundName: s.loud ? 'Mute' : 'Turn sound on', fullName: s.full ? 'Exit full screen' : 'Full screen' };
+    return { cur: this.cur, box: this.box, vid: this.vid, seek: this.seek, clock: this.clock, cls: 'pl' + (s.up ? ' up' : '') + (s.idle ? ' idle' : '') + (s.aim ? ' aim' : '') + (s.touch && !s.on ? ' wait' : ''), on: s.on, noon: !s.on, loud: s.loud, noloud: !s.loud, small: !s.full, nosmall: s.full, canFull: s.canFull, playName: s.on ? 'Pause' : 'Play', soundName: s.loud ? 'Mute' : 'Turn sound on', fullName: s.full ? 'Exit full screen' : 'Full screen' };
   }
 }
 </script>
