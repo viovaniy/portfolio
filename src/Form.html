@@ -51,7 +51,7 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;font-o
 .op .o::after{content:"";position:absolute;left:0;right:0;bottom:7px;height:2px;background:#c8323a;transform:scaleX(0);transform-origin:0 50%;transition:transform .24s cubic-bezier(.22,1,.36,1)}
 .op input:checked+.o{color:#c8323a}.op input:checked+.o::after{transform:none}
 @media(hover:hover){.op:hover .o{background:none}.op:hover .o::after{transform:none;background:#d2d2d7}.op:hover input:checked+.o::after{background:#c8323a}}
-.stage{position:relative;min-height:700px;border-radius:12px;overflow:hidden;background:linear-gradient(#e27f86,#ea9290 40%,#f2ab9e 74%,#f8c5b0);display:flex;align-items:center;justify-content:center;touch-action:manipulation}
+.stage{position:relative;min-height:700px;border-radius:4px;overflow:hidden;background:linear-gradient(#d4535d,#de6a6e 45%,#ea8a82);display:flex;align-items:center;justify-content:center;touch-action:manipulation}
 .stage canvas{position:absolute;inset:0;width:100%;height:100%}
 .mail{position:relative;width:min(84%,410px);min-height:560px;padding:30px 0;box-sizing:border-box;display:flex;align-items:center;justify-content:center}
 .let{position:relative;z-index:2;display:flex;width:92%;min-height:500px;box-sizing:border-box;padding:38px 36px 34px;transform:rotate(-1.2deg);transform-origin:50% 50%;font-size:18px;line-height:1.5;letter-spacing:-.008em;color:#2b2a27}
@@ -78,7 +78,7 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;font-o
 <div class="f">
 <div ref="{{ cardRef }}" class="fc" style="{{ cardStyle }}">
 <sc-if value="{{ open }}">
-<h2 style="font-size: clamp(30px, 3.33vw, 48px); line-height: 1.08; font-weight: 600; letter-spacing: -0.025em">Have a product to show?</h2>
+<h2 style="font-size: clamp(30px, 3.33vw, 48px); line-height: 1.08; font-weight: 500; letter-spacing: -0.035em">Have a product to show?</h2>
 <form onSubmit="{{ send }}" noValidate="{{ true }}" style="display: flex; flex-direction: column; gap: 28px; margin: 0">
 <div class="two">
 <div class="fl"><label class="lb" for="r-name"><span>Name</span><em id="e-name" role="alert">{{ nameError }}</em></label><input id="r-name" ref="{{ nameRef }}" class="in" placeholder="Anna" value="{{ name }}" onChange="{{ nameSet }}" aria-invalid="{{ nameBad }}" aria-describedby="e-name" autocomplete="name" maxlength="80"></div>
@@ -96,7 +96,7 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;font-o
 <sc-if value="{{ sent }}">
 <div class="rise" style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 12px; padding: 24px 0">
 <svg class="tick" width="56" height="56" viewBox="0 0 56 56" fill="none" aria-hidden="true"><circle cx="28" cy="28" r="28" fill="#1d1d1f"></circle><path d="M18.500 28.500 25 35l13-14" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path></svg>
-<h3 ref="{{ doneRef }}" tabindex="-1" style="margin: 8px 0 0; font-size: 28px; line-height: 1.15; font-weight: 600; letter-spacing: -0.02em; overflow-wrap: anywhere">Thank you, {{ who }}</h3>
+<h3 ref="{{ doneRef }}" tabindex="-1" style="margin: 8px 0 0; font-size: 28px; line-height: 1.15; font-weight: 500; letter-spacing: -0.035em; overflow-wrap: anywhere">Thank you, {{ who }}</h3>
 <p style="margin: 0; max-width: 24em; color: #6e6e73; overflow-wrap: anywhere">Your letter is on its way. I’ll reply to {{ where }}.</p>
 <button type="button" onClick="{{ again }}" class="btn soft" style="margin-top: 12px">Send another</button>
 </div>
@@ -167,7 +167,6 @@ class Form extends Component {
   TIMES = { 'As soon as possible': 'as soon as possible', 'Within a month': 'within a month', 'This quarter': 'this quarter', Flexible: 'whenever it is ready' };
   /* закат из символов: облака плывут, волна от ввода и нажатий сдвигает символы и подставляет в них буквы человека */
   CLOUDS = ["............................................aaabegijfghjkmpp............................|...........................................aaabefcefegjlmmpp............................|..........................................aaacfjiikiihfefgik............................|...................................aaaaaaaaabddeeggcddcacghig...........................|.................................aaaaaaaacbaabdfghheeddbceedd...........................|................................aaaaaccbdgdbceghijjdbceaacdbch..........................|................................aaaacdeghfbbdgijkifcfihdfjkhlqp.........................|................................aabdgedcbaaaacfhgbcffffgjlnrvv..........................|................................aabdbaaaaaaaaabcbchiffhjjlqvu...........................|...................aaaaa.....a.aaaaaaaaaaaaaabcdehkihjlnpsvukecd........................|..................aaaaaaaaaaaaaaaaaaaaaaaaabcddefgijloqrtvungcceg.......................|.................acaaaaabaababbabdbaaaaabbcdefghiiklnqsuurliighjhf......................|................aaaaacdffeggeffgjkfbabbcdefgghijklmnopqqldeebbcehieb....................|..............aaaaabeefghjlkklnonjfccdeefghijkklmnoppppnedgfcefhfebaaa..................|.............aaaccekjgikmoommoolgedbcfghijjklmnoopqqqoliehkihjkkggcaaaaaa...............|.............cefhkmnklnpqroiiiifcefehkjjklmmnopqqrrrohggimommoqqmiegggcaabdf............|..............ggimomnprttqkiiifdfjihknllmnnoooprssqnjhijllnooqqnjhjliheeilpqq...........|...............gknkhkoppmkkkkkijmmjijllklnnmnoqssohghgfegijlkjjkkmomiiknruxyu...........|......bbbabbaaabfgffghjkklmmmmljjhhededfffhiloqqnfdfgfgimpqrollmmnnklnqtvxyso...........|......aaabccbbbfjiifgijlmnooongbccdfgghjkffghijjifhjjlnorvxwqooopqrqqtwyzzvoomide.......|......bcdgjjjgilookfghkoppqqqohgiikjhjjlnihhijjkjffjmooptwwtqqqrssttuxzzywpnnlecdfk.....|.....bdghknpnlortrjggiloqrsroigikkjjlnpspkjkklmmmkmqqmmoqtvvssstuuqmqtyxqpoonkhjjmnn....|....gfklnrspkkmnnmjihkpqmnnlijmnnmnoqsusmllmnnopqqrrpoqsuwxurrssrpmpuvvonllihilnoqqts...|....lnrrtsnlmnooojghkqrmklllnqrpoqsuwxxronoopqrsstsqrtvxyzzsnnnmnonqtvurqopmlmoqsuwyx...|.....qtvvqnopqsssppqpspmmnopqtsrtvxyzzvqppqrsstuvwwvwyzzzzxqppprtstwyzyuuvsppqsvxyzz....|.......rqqrstvwxywtuwvqppqrtuuuwyzyxwusrrsstuvwxyyzzzzzzzwsrrrstvwyzzzzzywsstvxyzzz.....|........rtuwyzzzzzttusrrstvwyyzzzzwttstttuvwxyyzzzzzzzzwutsttuvxyzzzzzzzxvwxyzzzzzz.....|.........uxzzzzzzytsstuvwxyzzzzzzzyvuuvvwxyyzzzzzzzzzzyvuuvvwxyzzzzzzzz..yzzzzzzzz......|............yzz...uuvwxyzzzzzzzzzzyxxxyyzzzz...zzzzzzz......zzzzzzzzz......zzzzz........|...................wyzzz.zzzzzzz...zz.......................zzzzzzzz....................|...........................zzz...............................zzzz.......................|........................................................................................|........................................................................................|........................................................................................", "................................................ebaaaa..................................|...................................aaaaa......aaaaaaaaaaa...............................|............................aaaaaaaaaaaaaaaaaabbaaaaaaaaaa..............................|...........................ebaaacdbaaaaaaaaaaabcddbaaaaaaa..............................|..........................jkifcbdfbbbaaaaaaaaacccffcaaaaaa..............................|.........................mmjijhfffcbdcbabdhgedgfdbbaaaaaaaa.............................|..........................tqnmmlkhfeehebacilkjjgedbbbaaaaaaa............................|..........................qtsrqstpljhjkgcbbcceihfdceecbaaaaaa...........................|...........................nqrsuwvroljjhecbbbdkkjhghhgedbbdbaaaaa.......................|........................aaabfmoosvuqnjgfedcbbbfklkkkjjihfefdaaaaaa......................|.....................aa.accaabcgmoomkjigfeedcccdehmnmllkihggdefcaaa.....................|...................aaaaabdecaaabkmnmmlkjihgfeeddddglonmkiefjhggecbaa....................|...............baabacgedccdggdbbimnonnmlkjihhgfeedddgkiefcciklkhfgeaa...................|..............ifdgifgihhkjhhkkgddhnppponmmlkjihgfedbchhdbaachlmljgdbaaaaa...............|.............oomjjmnonlkmpoljigiiglrrrqqponmlkjigefdbdhhgdbabdfhjgedcaaaa...............|.............uwtoljkqqnkilqqomklonpttsssrqponmllkghgdcdeikheddddgjkjkgdca...............|..............yxtqnlmlkjiilqrqonllmpqrtttssqnkkkighihhghiklihgfeegmonlhdb...............|..............utssqonmmkkjijmnnoonmknnotutttsqpnlkjmppnnmlmlkihggfgkpolhcb..............|...........ff.qtomnooponmlkjjhfdgkprrpnnonmmnrsrpomlnttsqqpomlkjhhgfgiffdbbaaa..........|........lhcdegotrolknqqqpommmnkhggiqtqnlkjiihjnqrqpnmrrqssrqpomkihhfcadihhgfcaa.........|........qnigijlpoooklpssrqonpsqnnnlmponmlkjiihhiijigflrrtvusrqnkhfhhfdddfkmliebbb.......|........roljjjmtuuwtrqruuqmjimpnlmloqqponmlkkjihhgfeeflopuwtrtrpmlopljieehjmolhfdc......|.......vxvrpnllpvyyyxvttuusommponmnrtsrqpponmlkjihhgffjpoqvvuwvtqprronpmkkkklmmljii.....|........zzxtronnpvyxwtqpqwyvsstsrqrvvvutsrqponnmlkjihhknmmpqpppomlqutrrqpponlkknok......|........yzzyvsrppquvusrqqrtvusuvuuwyyyxwvutsrqponmllkknqqrsrqponmlmrvwusuusrpnmkjj......|........yzzzyxvustxxwvutsrqrvxxwvwzzzzzyxwvuttsrqponnnrutvwutsrponnmoswyyyxvtsqomn......|.........zzzzzzyxyzzzyxwutssswzzzzzzzzzzzzyxwcuttsrqqquzyzzyxvutrqpoopvzzzzzywusq.......|..........zzzzzzzzzzzzzyywvuuuvwyzzzzzzzzzzzcyxwvvutttvzzzzzzyywvusrrrvzzzzzz...........|.............zzzzzzzzzzzzzyyxwwwyzzzzzzzz...zzzzyyxwwwyzzzzzzzzzyywv....................|......................zzzzzzzzyy...zzzzzz.....zzz.zzyy..zzzzzz..........................|........................zzzz............................................................|........................................................................................|........................................................................................|........................................................................................", "........................................aaaadlo.........................................|......................................aaaaabfkjf........................................|.....................................aaaaacgklgcb.......................................|.....................................aaacdehhfecaaaa..aaa...............................|...................................aaabecacefggcabaaaaaaaaac............................|.................................aaaaaabbcegikjfggcaaaaaaaekl...........................|................................aaaaaaaabehjlmmhfdaaaaaaabfm............................|..............................aaaaaaaaaaabcfhhgeffbabcaabehj............................|..............................aaaaaabbaaaaaabbcdecacffdehlmln...........................|....................aaaaaaa..aaaaaabeeaaaaabbcccbaaabdgkorpnon..........................|....................aaaaaaaaaaaaaceghdaaabbcdeeebcccegimprpqso..........................|...................aaaaaaabbaaabehkllfcccddefgghhjhhiknprttsqpm.........................|..................aaaaaabdghcaadimopkeddeffghijkllklnpsuvwuppsrl........................|.................aaacbbdehlkeccgknnkdceeefhiiiklnopqsuwyywsqrtrgaaac....................|.................acfighjkmoniggklkheegebchjfceilnqrtvxwwtrqqqpjbabejm...................|.................bfiiknpqrokhhghijhhjicdhkhfhkmlnnquwvsqpqrplifghhmqp...................|.................adimprsrmiiijjklmkjkjilnlhimpqrpnquvspkkkjiiijmmoqqnj..................|.............aaaaabgmppnkjjkklmmnidgkmijkjkmoqttsuwvrplgghiijklmoqoomkl.................|............aabbeeccehijjklmnnookehmnljjlmoqsuvvvtpooojiijklmnoppolnopp.dd..............|...........bbehhjihcbeghlmmoppnliimnmnonoqrtuuspnmmmnmkklmnoppqqqolmnomecehh.ef.........|........babadijlmjeabehlnllpponpolnoqrojjmnonmllmmnnooonopqqrrrqngeefijjjkjjjhhkm.......|.......bacgeddfgfdehknqrnorspqsvtqrttqjhhijjklmmnoopqrsrrrstttsnhgjjllmpnoomllosu.......|......feilmkhghiijopopssqstssuwvtuspmjiiijklmmnopqrstuuvuuutsqoklmnpqsvvqqnmpsttu.......|......ikpqrnjklmnnoprtusnnopsvwuuunjjjjkklmnopqrrstuvwxxvpmlkkkjjloruxyyvrmnorsuwu......|.......quwtonoprsttuwxuomnoprsrpqqnkkklmnoppqrstuvwxyzzztlkklmnnoruxzzzzxrqqsuwyzx......|.........sqqrsuvxyyusroopqrstuuututnnnoopqrstuvwxyyzzzzzsnmmnoqrtwyzzzzyvttvxyzzzy......|..........stvxyzzzyrppqqrtuvxyyyyzwrqqqrstuvwxxyzzzzzzzztppqrstvxyzzzzzyxxyyzzzzz.......|...........vyzzzzzytsstuvwxyzzzzzzxutttuvwxyyzzzzzzzzzzzvtt.uvxyzzzzzzzzzzzzzzzz........|.................y.uuvwyyzzzzzzzzz..wwxxyyzzzzzzzzzzz..........zzzzzzz..yz..............|........................zzzzzzzz.......zzzzzzzzzzzzz................z...................|...........................................zzzzzzzz.....................................|...........................................zzzzzzz......................................|........................................................................................|........................................................................................"];
-  RAMP = '.:-ivnoyaVNAOM@'; INK = ['#fff6ea', '#ffe3d3', '#fbb9ac', '#dd6a70', '#b53440'];
   waves = []; wind = 0; drift = 0;
   startSky() {
     if (!this.sky) return;
@@ -205,11 +204,15 @@ class Form extends Component {
   fitSky() {
     const c = this.sky, k = Math.min(2, window.devicePixelRatio || 1);
     this.w = c.clientWidth; this.h = c.clientHeight; c.width = this.w * k; c.height = this.h * k;
-    this.g = c.getContext('2d'); this.g.setTransform(k, 0, 0, k, 0, 0); this.cell = this.w < 480 ? 6.5 : 8;
+    this.g = c.getContext('2d'); this.g.setTransform(k, 0, 0, k, 0, 0); this.g.imageSmoothingEnabled = false; this.cell = 8;
+    this.nx = Math.ceil(this.w / 4); this.ny = Math.ceil(this.h / 4); this.heat = new Float32Array(this.nx * this.ny);
+    this.dots = document.createElement('canvas'); this.dots.width = this.nx || 1; this.dots.height = this.ny || 1; this.dg = this.dots.getContext('2d'); this.pix = this.dg.createImageData(this.nx || 1, this.ny || 1);
   }
+  // порог Байера 8×8: из него складывается растр
+  BAYER = Array.from({ length: 64 }, (_, n) => { let v = 0, x = n & 7, y = n >> 3; for (let b = 4, k = 1; b; b >>= 1, k *= 4) v += k * (((x & b ? 1 : 0) ^ (y & b ? 1 : 0)) * 2 + (y & b ? 1 : 0)); return (v + 0.5) / 64; });
   drawSky(now) {
     const g = this.g, w = this.w, h = this.h; if (!g || !w) return;
-    const dt = Math.min(0.1, (now - (this.last || now)) / 1000), cw = this.cell, ch = cw * 1.4, m = this.want, reach = Math.hypot(w, h);
+    const dt = Math.min(0.1, (now - (this.last || now)) / 1000), cw = this.cell, m = this.want, reach = Math.hypot(w, h), { nx, ny, heat, BAYER } = this, px = new Uint32Array(this.pix.data.buffer);
     this.wind *= Math.exp(-dt * 1.3); this.drift += dt * (3 + this.wind);
     this.waves = this.waves.filter((q) => now - q.at < 1900);
     const waves = this.waves.map((q) => { const age = (now - q.at) / 1000; return { x: q.x * w, y: q.y * h, r: age * reach * 0.62, push: q.power * cw * 2.6 * Math.exp(-age * 1.5), soft: q.power < 0.6, show: q.text && age < 1.5, text: q.text, band: cw * (5 + q.power * 3) }; });
@@ -217,39 +220,27 @@ class Form extends Component {
       const rows = this.maps[i], sw = w * size, step = sw / rows[0].length, span = w + sw; let x = from * w + this.drift * speed; x = ((x + sw) % span + span) % span - sw;
       return { rows, step, line: step * 1.45, x, y: top * h };
     });
-    const sx = w * 0.3, sy = h * 0.3, sr = Math.min(w, h) * 0.17, beat = Math.floor(now / 260), piles = this.INK.map(() => []), extra = [], body = this.INK.map(() => []);
-    const heat = this.heat = this.heat || new Float32Array(80000), cool = Math.exp(-dt * 3.2), warm = 1 - Math.exp(-dt * 14), glow = Array.from({ length: 8 }, () => []);
-    g.clearRect(0, 0, w, h);
-    g.font = `700 ${(cw * 1.5).toFixed(1)}px ui-monospace, Menlo, Consolas, monospace`; g.textBaseline = 'top';
-    for (let y = 0, j = 0; y < h; y += ch, j++) for (let x = 0, i = 0; x < w; x += cw, i++) {
-      let code; for (const c of L) { const row = c.rows[Math.floor((y - c.y) / c.line)]; code = row && row[Math.floor((x - c.x) / c.step)]; if (code && code !== '.') break; code = null; }
-      const n = Math.abs(Math.sin(i * 12.9898 + j * 78.233 + Math.floor((beat + i * 3 + j * 5) / 11) * 3.7) * 43758.5453) % 1;
-      // под курсором символы не двигаются, а светлеют и потом медленно гаснут
-      const id = j * 400 + i; let lit = (heat[id] || 0) * cool;
-      if (m) { const d = Math.hypot(x - m.x, y - m.y) / (cw * 15); if (d < 1) { const k = (1 - d * d) ** 2; if (k > lit) lit += (k - lit) * warm; } }
+    const sx = w * 0.3, sy = h * 0.3, sr = Math.min(w, h) * 0.17, cool = Math.exp(-dt * 3.2), warm = 1 - Math.exp(-dt * 14);
+    for (let j = 0, id = 0; j < ny; j++) for (let i = 0; i < nx; i++, id++) {
+      let x = i * 4, y = j * 4, lit = heat[id] * cool, hit = 0;
+      if (m) { const d = Math.hypot(x - m.x, y - m.y) / 110; if (d < 1) { const k = (1 - d * d) ** 2; if (k > lit) lit += (k - lit) * warm; } }
       heat[id] = lit;
-      let px = x, py = y, sym, ink;
-      if (code) { const t = (code.charCodeAt(0) - 97) / 25; ink = t < 0.14 ? 0 : t < 0.36 ? 1 : t < 0.56 ? 2 : t < 0.8 ? 3 : 4; sym = this.RAMP[Math.max(4, Math.min(14, Math.floor((ink < 2 ? 0.92 - t * 0.9 : 0.35 + t * 0.6) * 14 + (n - 0.5) * 3)))]; body[ink].push(x, y); }
-      else {
-        const d = Math.hypot(x - sx, y - sy);
-        if (d < sr) { sym = this.RAMP[9 + Math.floor(n * 6)]; ink = 0; }
-        else { const glow = Math.exp(-(d - sr) / (w * 0.3)) * 0.75 + 0.1; if (n > glow + 0.12 + lit * 0.4) continue; sym = this.RAMP[Math.floor(Math.min(n, glow + 0.12) * 5 * glow + glow * 3)]; ink = 1; }
-      }
-      let hot = false;
-      for (const q of waves) {
-        const dx = x - q.x, dy = y - q.y, d = Math.hypot(dx, dy) || 1, k = Math.exp(-(((d - q.r) / q.band) ** 2));
-        if (k < 0.04) continue;
-        px += dx / d * k * q.push; py += dy / d * k * q.push;
-        if (q.show && k > 0.35 && n > (q.soft ? 0.74 : 0.5)) { sym = q.text[(i + j * 3) % q.text.length]; hot = true; }
-      }
-      if (lit > 0.06) glow[Math.min(7, Math.floor(lit * 8))].push(sym, px, py, code ? 1 : 0);
-      if (hot) extra.push(sym, px, py); else piles[ink].push(sym, px, py);
+      for (const q of waves) { const dx = x - q.x, dy = y - q.y, d = Math.hypot(dx, dy) || 1, z = (d - q.r) / q.band; if (z * z > 3.2) continue; const k = Math.exp(-z * z); x -= dx / d * k * q.push; y -= dy / d * k * q.push; hit += k * 0.3; }
+      let code = null; for (const c of L) { const row = c.rows[Math.floor((y - c.y) / c.line)]; code = row && row[Math.floor((x - c.x) / c.step)]; if (code && code !== '.') break; code = null; }
+      let tone;
+      if (code) tone = 1.04 - (code.charCodeAt(0) - 97) / 25 * 1.5;
+      else { const d = Math.hypot(x - sx, y - sy); tone = d < sr ? 1 : Math.exp(-(d - sr) / (w * 0.2)) * 0.5 + y / h * 0.16; }
+      tone += lit * 0.55 + hit; const b = BAYER[(j & 7) * 8 + (i & 7)];
+      px[id] = tone > b ? 0xffe9f6ff : -tone > b ? 0xff3a2eae : 0;
     }
-    body.forEach((p, q) => { g.globalAlpha = q < 2 ? 0.5 : 0.36; g.fillStyle = this.INK[q]; for (let i = 0; i < p.length; i += 2) g.fillRect(p[i], p[i + 1], cw + 0.4, ch + 0.4); }); g.globalAlpha = 1;
-    g.globalAlpha = 0.66; piles.forEach((p, q) => { g.fillStyle = ['#fffaf2', '#fff1e4', '#ffd6ca', '#f0a29d', '#d9656b'][q]; for (let i = 0; i < p.length; i += 3) g.fillText(p[i], p[i + 1], p[i + 2]); });
-    g.fillStyle = '#fffaf2';
-    glow.forEach((p, q) => { const a = (q + 0.5) / 8; g.globalAlpha = a * 0.3; for (let i = 0; i < p.length; i += 4) if (p[i + 3]) g.fillRect(p[i + 1], p[i + 2], cw + 0.4, ch + 0.4); g.globalAlpha = a; for (let i = 0; i < p.length; i += 4) g.fillText(p[i], p[i + 1], p[i + 2]); });
-    g.globalAlpha = 1; g.fillStyle = '#97202e'; for (let i = 0; i < extra.length; i += 3) g.fillText(extra[i], extra[i + 1], extra[i + 2]);
+    g.clearRect(0, 0, w, h); this.dg.putImageData(this.pix, 0, 0); g.drawImage(this.dots, 0, 0, nx * 4, ny * 4);
+    // на гребне волны растр превращается в буквы человека
+    g.font = '700 13px ui-monospace, Menlo, Consolas, monospace'; g.textBaseline = 'top';
+    for (const q of waves) if (q.show) for (let y = 0, j = 0; y < h; y += 12, j++) for (let x = 0, i = 0; x < w; x += 8, i++) {
+      const z = (Math.hypot(x - q.x, y - q.y) - q.r) / q.band; if (z * z > 0.9) continue;
+      const n = Math.abs(Math.sin(i * 12.9898 + j * 78.233) * 43758.5453) % 1; if (n < (q.soft ? 0.72 : 0.5)) continue;
+      g.fillStyle = '#c8434d'; g.fillRect(x, y, 8, 12); g.fillStyle = '#fff6e9'; g.fillText(q.text[(i + j * 3) % q.text.length], x, y);
+    }
   }
 
   componentDidMount() { this.startSky(); if (this.state.quick) this.late = setTimeout(() => this.post(true), 60); document.addEventListener("touchstart", this.touch, { passive: true }); }

@@ -92,6 +92,7 @@ for (const p of PAGES) write(`../${p.file}.html`, `<!doctype html>
 <style>
 ${faces}
 ${p.css.map((n) => css[n]).join('\n')}
+${read('ui.css', 'utf8').trim()}
 </style>
 <script type="module" src="/site.js?v=${stamp}"></script>
 </head>
