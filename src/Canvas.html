@@ -1,0 +1,48 @@
+<!-- Только разметка: стили и поведение страницы берутся из Fliq.html, см. source() в build.mjs -->
+<template>
+<div style="font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', Inter, 'Helvetica Neue', Arial, sans-serif; font-size: 17px; line-height: 1.5; color: #1d1d1f; background: #fff; overflow-x: clip"><header ref="{{ barRef }}" class="bar" data-now="work"><div class="gl"></div><div class="bi">
+<a class="lg" href="/" aria-label="viovaniy, home">viovaniy</a>
+<nav class="nv" aria-label="Main"><a href="/#work" data-go="work">Work</a><a href="/#how" data-go="how">Process</a><span class="off">Presets<small>soon</small></span><u></u></nav>
+<a class="btn ink cta" href="/request" data-go="request"><span class="t">Contact</span></a>
+</div></header>
+<main style="max-width: 1240px; margin: 0 auto; padding-left: 20px; padding-right: 20px; box-sizing: border-box; padding-top: 72px">
+<h1 style="margin: 0; font-size: clamp(44px, 6vw, 84px); line-height: 1; font-weight: 500; letter-spacing: -0.035em">Canvas Flow</h1>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px 48px; margin-top: 20px; margin-bottom: 40px">
+<p style="margin: 0; flex: 1 1 320px; max-width: 32em; font-size: 19px; color: #6e6e73; text-wrap: balance">A product film about Canvas Flow in ChatGPT, where one chat grows into a canvas of connected ideas.</p>
+<dl style="margin: 0; display: flex; flex-wrap: wrap; gap: 16px 40px"><div style="display: flex; flex-direction: column"><dt style="color: #6e6e73">Type</dt><dd style="margin: 0">Product film</dd></div><div style="display: flex; flex-direction: column"><dt style="color: #6e6e73">Length</dt><dd style="margin: 0">28 seconds</dd></div><div style="display: flex; flex-direction: column"><dt style="color: #6e6e73">Format</dt><dd style="margin: 0">1920 × 1080</dd></div></dl>
+</div>
+<dc-import name="Player" film="canvas"></dc-import>
+<section class="part">
+<div class="pair">
+<h2 style="margin: 0; font-size: clamp(30px, 3.33vw, 48px); line-height: 1.08; font-weight: 500; letter-spacing: -0.035em; text-wrap: balance">The task</h2>
+<p class="lead">Show how a ChatGPT conversation can grow into a canvas, where a brief, references and files connect to each other and lead to a finished product.</p>
+</div>
+</section>
+<section class="part">
+<h2 style="margin: 0; font-size: clamp(30px, 3.33vw, 48px); line-height: 1.08; font-weight: 500; letter-spacing: -0.035em; text-wrap: balance">Frame by frame</h2>
+<div class="frames">
+<figure><img src="/assets/canvas-flow-03.jpg" alt="A chat window on a laptop with mountains behind it" width="1280" height="720"><figcaption>It starts as a normal chat</figcaption></figure>
+<figure><img src="/assets/canvas-flow-11.jpg" alt="A prompt card with clothes floating around it" width="1280" height="720"><figcaption>One question brings up the options</figcaption></figure>
+<figure><img src="/assets/canvas-flow-14.jpg" alt="Connected cards: a brief, a reasoning engine and outputs" width="1280" height="720"><figcaption>The brief turns into a canvas</figcaption></figure>
+<figure><img src="/assets/canvas-flow-19.jpg" alt="Three people on a sofa reacting to a presentation" width="1280" height="720"><figcaption>Then the team has its say</figcaption></figure>
+<figure><img src="/assets/canvas-flow-23.jpg" alt="A hand placing a picture on the canvas" width="1280" height="720"><figcaption>A new print, added by hand</figcaption></figure>
+<figure><img src="/assets/canvas-flow-25.jpg" alt="A store page with a black hoodie" width="1280" height="720"><figcaption>The hoodie goes on sale</figcaption></figure>
+</div>
+</section>
+<section class="part">
+<div class="pair">
+<h2 style="margin: 0; font-size: clamp(30px, 3.33vw, 48px); line-height: 1.08; font-weight: 500; letter-spacing: -0.035em; text-wrap: balance">The result</h2>
+<p class="lead">You follow one idea from the first question to a hoodie in an online store. By the end it’s clear how the canvas works, and nobody had to explain it.</p>
+</div>
+</section>
+<section style="padding-top: 56px; padding-bottom: 104px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 28px">
+<h2 style="margin: 0; font-size: clamp(30px, 3.33vw, 48px); line-height: 1.08; font-weight: 500; letter-spacing: -0.035em; text-wrap: balance">Have a product to show?</h2>
+<div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 10px"><a href="/request" class="btn ink"><span class="t">Discuss a project</span></a><a href="/#work" class="btn soft"><span class="t">All work</span></a></div>
+</section>
+</main>
+<footer style="max-width: 1240px; margin: 0 auto; padding-left: 20px; padding-right: 20px; box-sizing: border-box; padding-top: 24px; padding-bottom: 32px; display: flex; flex-wrap: wrap; justify-content: space-between; column-gap: 24px; color: #6e6e73">
+<span style="padding: 10px 0">Viovaniy</span>
+<span style="display: flex; gap: 24px"><a href="https://t.me/designmevova" style="text-decoration: none; padding: 10px 0">Telegram</a><a href="https://www.instagram.com/viovaniy/" style="text-decoration: none; padding: 10px 0">Instagram</a><a href="https://whop.com/viovaniy/" style="text-decoration: none; padding: 10px 0">Whop</a></span>
+</footer>
+</div>
+</template>

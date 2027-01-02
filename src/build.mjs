@@ -1,5 +1,5 @@
 // Builds the site from the components in this folder into the repository root.
-// Run: npm install && npm run bundle. The results (index.html, fliq.html,
+// Run: npm install && npm run bundle. The results (index.html, fliq.html, canvas-flow.html,
 // request.html, site.js, fonts) are committed, so Vercel has nothing to build.
 import { readFileSync as read, writeFileSync as write, copyFileSync, mkdirSync } from 'node:fs';
 import { createHash } from 'node:crypto';
@@ -8,10 +8,11 @@ import { build } from 'esbuild';
 import { parseFragment } from 'parse5';
 
 process.chdir(import.meta.dirname);
-const NAMES = ['Home', 'Fliq', 'Request', 'Form', 'Player'];
+const NAMES = ['Home', 'Fliq', 'Canvas', 'Request', 'Form', 'Player'];
 const PAGES = [
   { name: 'Home', file: 'index', path: '/', title: 'Viovaniy, motion designer', text: 'Motion design for SaaS, digital products and experts.', css: ['Player', 'Form', 'Home'] },
-  { name: 'Fliq', file: 'fliq', path: '/fliq', title: 'Fliq, a launch film by Viovaniy', text: 'A launch film for a tool that turns a single prompt into AI product shots.', css: ['Player', 'Fliq'] },
+  { name: 'Fliq', file: 'fliq', path: '/fliq', title: 'Fliq, a launch film by Viovaniy', text: 'A launch film for a tool that turns a single prompt into AI product shots.', image: 'fliq-poster', css: ['Player', 'Fliq'] },
+  { name: 'Canvas', file: 'canvas-flow', path: '/canvas-flow', title: 'Canvas Flow, a product film by Viovaniy', text: 'A product film about Canvas Flow in ChatGPT, where one chat grows into a canvas of connected ideas.', image: 'canvas-flow-poster', css: ['Player', 'Canvas'] },
   { name: 'Request', file: 'request', path: '/request', title: 'Request a project, Viovaniy', text: 'Tell me about your product and the video you need.', css: ['Request', 'Form'] }
 ];
 const part = (s, tag) => s.slice(s.indexOf(`<${tag}>`) + tag.length + 2, s.lastIndexOf(`</${tag}>`)).trim();
@@ -28,7 +29,7 @@ function node(n, own) {
   if (n.nodeName === '#text') { const t = n.value.replace(/\s+/g, ' '); return t ? (/\{\{/.test(t) ? `'' + ` : '') + (t.trim() === t ? value(t, own) : value(t + '\u0000', own).replace('\\u0000', '')) : ''; }
   if (n.nodeName === '#comment') return '';
   const a = Object.fromEntries(n.attrs.map((x) => [x.name, x.value])), tag = n.tagName;
-  if (tag === 'dc-import') return `h(${a.name}, null)`;
+  if (tag === 'dc-import') { const { name, ...rest } = a; return `h(${name}, ${Object.keys(rest).length ? JSON.stringify(rest) : 'null'})`; }
   if (tag === 'sc-if') return `(${value(a.value, own)} ? h(Fragment, null, ${kids(n, own)}) : null)`;
   if (tag === 'sc-for') return `${value(a.list, own)}.map((${a.as}) => h(Fragment, { key: ${a.as}.name }, ${kids(n, [...own, a.as])}))`;
   const typed = tag === 'textarea' || (tag === 'input' && a.type !== 'radio');
@@ -39,19 +40,22 @@ function node(n, own) {
   return `h(${[JSON.stringify(tag), `{ ${props.join(', ')} }`, kids(n, own)].filter(Boolean).join(', ')})`;
 }
 
+// Canvas holds only its markup; the style and the script of a case page live in Fliq.html
+const source = (name) => name === 'Canvas' ? source('Fliq').replace(/<template>[^]*<\/template>/, () => `<template>${part(read('Canvas.html', 'utf8'), 'template')}</template>`).replace('class Fliq extends', 'class Canvas extends') : read(`${name}.html`, 'utf8');
+
 const css = {};
 const components = {
   name: 'components',
   setup(b) {
     b.onResolve({ filter: /^part:/ }, (x) => ({ path: x.path.slice(5), namespace: 'part' }));
     b.onLoad({ filter: /.*/, namespace: 'part' }, ({ path: name }) => {
-      const s = read(`${name}.html`, 'utf8'), js = part(s, 'script'), end = js.lastIndexOf('}'), tpl = parseFragment(part(s, 'template'));
+      const s = source(name), js = part(s, 'script'), end = js.lastIndexOf('}'), tpl = parseFragment(part(s, 'template'));
       const uses = NAMES.filter((x) => s.includes(`<dc-import name="${x}"`)).map((x) => `import ${x} from 'part:${x}';`).join('\n');
       return { resolveDir: import.meta.dirname, contents: `import { h, Fragment, Component } from 'preact';\n${uses}\n${js.slice(0, end)}\n  render() { const v = this.renderVals(); return h(Fragment, null, ${kids(tpl, [])}); }\n}\nexport default ${name};` };
     });
   }
 };
-for (const name of NAMES) css[name] = part(read(`${name}.html`, 'utf8'), 'style');
+for (const name of NAMES) css[name] = part(source(name), 'style');
 
 const imports = PAGES.map((p) => `import ${p.name} from 'part:${p.name}';`).join('\n'), list = `{ ${PAGES.map((p) => p.name).join(', ')} }`;
 const bundle = (contents, more) => build({ stdin: { contents, resolveDir: import.meta.dirname }, bundle: true, format: 'esm', target: 'es2020', charset: 'utf8', plugins: [components], write: false, ...more }).then((r) => r.outputFiles[0].contents);
@@ -86,7 +90,7 @@ for (const p of PAGES) write(`../${p.file}.html`, `<!doctype html>
 <meta property="og:url" content="${SITE}${p.path}">
 <meta property="og:title" content="${p.title}">
 <meta property="og:description" content="${p.text}">
-<meta property="og:image" content="${SITE}/assets/${p.name === 'Fliq' ? 'fliq-poster' : 'share'}.jpg">
+<meta property="og:image" content="${SITE}/assets/${p.image || 'share'}.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <style>

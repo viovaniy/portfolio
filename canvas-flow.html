@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Canvas Flow, a product film by Viovaniy</title>
+<meta name="description" content="A product film about Canvas Flow in ChatGPT, where one chat grows into a canvas of connected ideas.">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://www.viovaniy.com/canvas-flow">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.viovaniy.com/canvas-flow">
+<meta property="og:title" content="Canvas Flow, a product film by Viovaniy">
+<meta property="og:description" content="A product film about Canvas Flow in ChatGPT, where one chat grows into a canvas of connected ideas.">
+<meta property="og:image" content="https://www.viovaniy.com/assets/canvas-flow-poster.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:Inter;font-style:normal;font-display:swap;font-weight:100 900;src:url(/assets/fonts/inter-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Inter;font-style:normal;font-display:swap;font-weight:100 900;src:url(/assets/fonts/inter-cyrillic.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+*{box-sizing:border-box}
+.pl{position:relative;overflow:hidden;width:100%;aspect-ratio:16/9;border-radius:10px;background:#f5f5f7;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display',Inter,'Helvetica Neue',Arial,sans-serif;color:#fff;-webkit-tap-highlight-color:transparent}
+.pl video{display:block;width:100%;height:100%;object-fit:cover;cursor:pointer}
+.pl:fullscreen{border-radius:0;background:#000}.pl:fullscreen video{object-fit:contain}
+.br{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;gap:4px;padding:72px 12px 8px;opacity:0;transform:translateY(6px);transition:opacity .24s cubic-bezier(.22,1,.36,1),transform .24s cubic-bezier(.22,1,.36,1);pointer-events:none;background:linear-gradient(to top,rgba(16,16,18,.74),rgba(16,16,18,.55) 26%,rgba(16,16,18,.24) 58%,rgba(16,16,18,.07) 82%,transparent)}
+.up .br{opacity:1;transform:none}.up .br>*{pointer-events:auto}html.nocur,html.nocur *{cursor:none!important}.pl.idle,.pl.idle video{cursor:none}
+.cu{position:absolute;left:50%;top:50%;z-index:3;width:96px;height:96px;margin:-48px 0 0 -48px;pointer-events:none;opacity:0;transition:opacity .12s linear}.wait .cu{opacity:1}
+.ptr{position:fixed;left:-32px;top:-32px;z-index:99;width:64px;height:64px;pointer-events:none;transition:opacity .12s linear}
+.bt{flex:none;display:flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border:0;border-radius:8px;background:none;color:#fff;cursor:pointer;touch-action:manipulation;transition:transform .24s cubic-bezier(.22,1,.36,1),background-color .14s}
+.bt svg{display:block;width:22px;height:22px}.bt:active{transform:scale(.94);transition-duration:.14s}
+@media(hover:hover){.bt:hover{background:rgba(255,255,255,.16)}}
+.bt:focus-visible,.sk:focus-visible{outline:2px solid #fff;outline-offset:-2px}
+.tm{flex:none;min-width:88px;padding:0 6px;font-size:15px;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}
+.sk{--p:0%;-webkit-appearance:none;appearance:none;flex:1 1 60px;min-width:0;height:44px;margin:0 8px;background:none;border-radius:8px;cursor:pointer;touch-action:none}
+.sk::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:linear-gradient(#fff,#fff) 0/var(--p) 100% no-repeat,rgba(255,255,255,.36)}
+.sk::-moz-range-track{height:4px;border-radius:2px;background:linear-gradient(#fff,#fff) 0/var(--p) 100% no-repeat,rgba(255,255,255,.36)}
+.sk::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;margin-top:-5px;border:0;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.35);transition:transform .14s}
+.sk::-moz-range-thumb{width:14px;height:14px;border:0;border-radius:50%;background:#fff}
+.sk:active::-webkit-slider-thumb{transform:scale(1.25)}
+@media(max-width:620px){.br{padding:56px 4px 2px;gap:0}.tm{min-width:0;font-size:14px;padding:0 4px}.sk{margin:0 4px}}
+@media(prefers-reduced-motion:reduce){.br,.bt,.sk::-webkit-slider-thumb{transition:none;transform:none}}
+body{margin:0;background:#fff}
+a{color:#1d1d1f}
+
+/* feel: soft */:root{--press:.98;--fast:.14s;--base:.24s;--up:.517s;--out:linear(0, 0.0079 1.61%, 0.0288 3.23%, 0.0596 4.84%, 0.0974 6.45%, 0.186 9.68%, 0.4219 17.74%, 0.5073 20.97%, 0.584 24.19%, 0.6516 27.42%, 0.71 30.65%, 0.7822 35.48%, 0.838 40.32%, 0.8806 45.16%, 0.9213 51.61%, 0.9487 58.06%, 0.9734 67.74%, 0.9892 80.65%, 0.9969 98.39%, 1)}
+.card{transition:transform var(--up) var(--out)}.card:active{transform:scale(.99);transition-duration:var(--fast)}
+a:hover{color:#6e6e73}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid #1d1d1f;outline-offset:3px}
+body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;font-optical-sizing:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:50px;padding:0 26px;border:0;border-radius:12px;font:inherit;font-size:17px;line-height:1.2;font-weight:500;letter-spacing:-.01em;text-decoration:none;white-space:nowrap;cursor:pointer;transition:transform var(--up) var(--out),background-color var(--fast)}
+.btn.ink,.btn.ink:hover{color:#fff}.btn.ink{background:#1d1d1f}.btn.soft,.btn.soft:hover{color:#1d1d1f}.btn.soft{background:#f0f0f2}
+@media(hover:hover){.btn.ink:hover{background:#3a3a3d}.btn.soft:hover{background:#e6e6e9}}
+.btn,.chip{touch-action:manipulation;-webkit-tap-highlight-color:transparent}.chip{transition:transform var(--up) var(--out),background-color var(--fast),color var(--fast)}.btn:active,.chip:active{transform:scale(var(--press));transition-duration:var(--fast)}
+@media(prefers-reduced-motion:reduce){.btn:active,.chip:active,.card:active{transform:none;opacity:.7}}
+.bar{position:sticky;top:0;z-index:20;height:64px}
+.bi{position:relative;max-width:1240px;height:100%;margin:0 auto;padding:0 20px;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.gl{position:absolute;inset:0;pointer-events:none;opacity:0;background:rgba(255,255,255,.82);-webkit-backdrop-filter:blur(20px) saturate(1.8);backdrop-filter:blur(20px) saturate(1.8);box-shadow:inset 0 -1px rgba(29,29,31,.14);transition:opacity .24s cubic-bezier(.22,1,.36,1)}.bar.on .gl{opacity:1}
+.lg{position:relative;display:flex;align-items:center;min-height:44px;font-size:19px;font-weight:600;letter-spacing:-.02em;text-decoration:none;white-space:pre}.lg i{font-style:normal;display:inline-block;text-align:center}.lg i.x{color:#c8323a}
+.nv{position:relative;display:flex;gap:28px}.nv a{display:flex;align-items:center;min-height:44px;text-decoration:none;white-space:nowrap;-webkit-tap-highlight-color:transparent;transition:color .14s}
+.nv a.cur{color:#c8323a}@media(hover:hover){.nv a:not(.cur):hover{color:#6e6e73}}
+.nv u{position:absolute;left:0;bottom:7px;width:var(--w,0px);height:2px;background:#c8323a;transform:translateX(var(--x,0px)) scaleX(var(--s,0));transition:transform .34s cubic-bezier(.22,1,.36,1),width .34s cubic-bezier(.22,1,.36,1)}
+@media(max-width:620px){.bar{height:56px}.bi{gap:10px}.lg{font-size:17px}.nv{gap:15px;font-size:15px}}
+@media(prefers-reduced-motion:reduce){.gl,.nv a,.nv u{transition:none}}
+@media(prefers-reduced-transparency:reduce){.gl{background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none}}
+/* разделы кейса: заголовок, под ним текст, между разделами тонкая линия */
+.part{padding:88px 0;display:flex;flex-direction:column}.part+.part{border-top:1px solid rgba(29,29,31,.14)}
+.pair{display:flex;flex-direction:column;gap:20px}.lead{margin:0;max-width:31em;font-size:clamp(20px,1.7vw,24px);line-height:1.42;letter-spacing:-.014em;color:#6e6e73;text-wrap:pretty}
+.frames{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:44px 24px;margin-top:40px}.frames figure{margin:0;display:flex;flex-direction:column;gap:14px}.frames img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:#f5f5f7}
+.frames figcaption{font-size:clamp(18px,1.5vw,21px);line-height:1.3;font-weight:500;letter-spacing:-.016em}
+@media(max-width:760px){.part{padding:64px 0}.pair{gap:14px}.frames{grid-template-columns:minmax(0,1fr);gap:32px;margin-top:28px}.frames figure{gap:10px}.wide{display:none}}
+/* Общий рисунок интерфейса: плотные чёрные кнопки, волосяные линии, растр */
+.btn{position:relative;overflow:hidden;isolation:isolate;min-height:46px;padding:0 22px;border-radius:4px;font-size:16px;font-weight:500}
+.btn.ink,.btn.ink:hover{background:#161617}.btn.soft,.btn.soft:hover{background:#fff}.btn.soft::after{content:"";position:absolute;inset:0;border:1px solid #c9c9ce;border-radius:inherit;transition:border-color .14s}
+/* ховер кнопок: закат из символов, см. glow.js */
+.btn .t{display:block;position:relative}
+.btn .sun{position:absolute;inset:0;z-index:-1;width:100%;height:100%;pointer-events:none}
+.btn.soft.lit::after{border-color:#a1a1a8}
+.btn:focus-visible{outline:2px solid #161617;outline-offset:3px}
+.bi{display:grid;grid-template-columns:1fr auto 1fr}.lg{justify-self:start}.btn.cta{justify-self:end;min-height:40px;padding:0 18px;font-size:15px}.btn.cta::after{content:"";position:absolute;inset:-4px}.btn.cta.cur{background:#c8323a}
+.pl,.win,.stage,figure img{border-radius:4px!important}
+.win{background:#fff radial-gradient(circle,#d3d3d8 1px,#0000 1.3px) 50% 50%/12px 12px;box-shadow:inset 0 0 0 1px #d9d9de}.win span{padding:4px 12px;background:#fff}
+.end a{flex:none}footer{position:relative}footer::before{content:"";position:absolute;top:0;left:50%;width:100vw;height:1px;background:#e1e1e5;transform:translateX(-50%)}
+.ops{gap:8px}.op .o,.op input:checked+.o{min-height:42px;padding:0 13px;border-radius:4px;background:#fff;box-shadow:inset 0 0 0 1px #d2d2d7;font-size:16px;color:#1d1d1f;transition:transform .24s,background-color .14s,color .14s,box-shadow .14s}
+.op .o::after{content:none}.op input:checked+.o{background:#161617;color:#fff;box-shadow:none}.op input:focus-visible+.o{border-radius:4px}
+@media(hover:hover){.op:hover .o{background:#fff;box-shadow:inset 0 0 0 1px #161617}.op:hover input:checked+.o{background:#161617}}
+/* раздел, который ещё не открыт: не ссылка, приписка стоит над строкой и не занимает места */
+.nv .off{position:relative;display:flex;align-items:center;min-height:44px;color:#86868b;white-space:nowrap;cursor:default;-webkit-user-select:none;user-select:none}.nv .off small{position:absolute;left:calc(100% + 4px);top:7px;font-size:12px;line-height:1}
+@media(max-width:620px){.nv .off small{left:auto;right:0;top:auto;bottom:2px;font-size:11px}}
+@media(max-width:620px){.bi{grid-template-columns:auto 1fr auto;padding:0 20px;gap:10px}.nv{justify-self:center;gap:14px}.btn.cta{min-height:36px;padding:0 12px;font-size:14px}.op .o,.op input:checked+.o{padding:0 12px;font-size:15px}}
+@media(max-width:374px){.nv{gap:10px;font-size:14px}.bi{gap:6px;padding:0 14px}}
+/* поля: у каждого своя рамка и заливка, подпись сверху */
+.fl{gap:10px}.lb{font-weight:500;color:#1d1d1f}
+.in,.in:focus,.in:focus-visible{min-height:52px;padding:12px 14px;border-radius:4px;background:#f6f6f7;box-shadow:inset 0 0 0 1px #c9c9ce;font-size:17px;transition:box-shadow .14s,background-color .14s}
+@media(hover:hover){.in:hover{background:#f6f6f7;box-shadow:inset 0 0 0 1px #86868b}}
+.in:focus,.in:focus-visible{background:#fff;box-shadow:inset 0 0 0 2px #161617}
+.in[aria-invalid="true"]:not(:focus){background:#fff;box-shadow:inset 0 0 0 1.5px #c4232c}
+.w:not(.on){text-decoration:underline dotted 1.5px #b3aa98;text-underline-offset:5px}
+/* ползунок бюджета: линия с делениями, красная до выбранной суммы */
+.lb b{display:inline-flex;align-items:center;height:20px;isolation:isolate;font-size:22px;font-weight:500;letter-spacing:0;color:#161617;font-variant-numeric:tabular-nums}.lb b.un{font-size:15px;font-weight:400;color:#6e6e73}
+.lb b{position:relative}.reel-now{display:block}.reel-old{position:absolute;right:0;top:0;height:100%;display:flex;align-items:center}
+.sl{--c:#161617;position:relative;}
+.sl::before{content:"";position:absolute;left:9px;right:8px;top:21px;height:8px;background:repeating-linear-gradient(90deg,#b9b9bf 0 1px,#0000 1px calc((100% - 1px)/4)) 0 0/100% 8px no-repeat}
+.sl input{position:relative;display:block;width:100%;height:42px;margin:0;appearance:none;-webkit-appearance:none;cursor:pointer;touch-action:pan-y;background:linear-gradient(#c8323a,#c8323a) 9px 20px/calc((100% - 18px)*var(--v,0)) 2px no-repeat,linear-gradient(#c9c9ce,#c9c9ce) 9px 20px/calc(100% - 18px) 1px no-repeat}
+.sl input::-webkit-slider-thumb{-webkit-appearance:none;box-sizing:border-box;width:18px;height:30px;border:0;border-radius:4px;background:linear-gradient(#fff,#fff) 50%/1px 10px no-repeat var(--c);cursor:grab;transition:transform .2s cubic-bezier(.22,1,.36,1)}
+.sl input::-moz-range-thumb{box-sizing:border-box;width:18px;height:30px;border:0;border-radius:4px;background:linear-gradient(#fff,#fff) 50%/1px 10px no-repeat var(--c);cursor:grab}
+.sl.un input::-webkit-slider-thumb{background:linear-gradient(#161617,#161617) 50%/1px 10px no-repeat #fff;box-shadow:inset 0 0 0 1px #86868b}
+.sl.un input::-moz-range-thumb{background:linear-gradient(#161617,#161617) 50%/1px 10px no-repeat #fff;box-shadow:inset 0 0 0 1px #86868b}
+.sl input:active::-webkit-slider-thumb{cursor:grabbing;transform:scaleY(1.14)}
+.sl input:focus-visible{outline:none}.sl input:focus-visible::-webkit-slider-thumb{outline:2px solid #161617;outline-offset:3px}.sl input:focus-visible::-moz-range-thumb{outline:2px solid #161617;outline-offset:3px}
+.mk{position:relative;height:20px;margin:0 9px;font-size:14px;line-height:20px;color:#6e6e73;font-variant-numeric:tabular-nums}.mk span{position:absolute;transform:translateX(-50%);white-space:nowrap}.mk span:nth-child(1){left:-9px;transform:none}.mk span:nth-child(2){left:25%}.mk span:nth-child(3){left:50%}.mk span:nth-child(4){left:75%}.mk span:nth-child(5){left:auto;right:-9px;transform:none}
+@media(prefers-reduced-motion:reduce){.sl input::-webkit-slider-thumb{transition:none}}
+@media(max-width:420px){.mk{font-size:12px}}
+/* заполненное поле: закатный розовый, волна символов и галочка */
+.bx{position:relative;display:flex}.bx canvas{position:absolute;left:0;top:0;width:100%;pointer-events:none}
+.bx svg{position:absolute;right:14px;top:17px;pointer-events:none;opacity:0}.bx path{stroke-dasharray:18;stroke-dashoffset:18}
+.bx.ok .in{padding-right:42px}.bx.ok .in:not(:focus){background:linear-gradient(100deg,#fff1ea,#fde3dd) 0 0/100% 100% no-repeat #f6f6f7;box-shadow:inset 0 0 0 1px #efb9b0;animation:pour .4s steps(6)}
+.bx.ok svg{opacity:1}.bx.ok path{stroke-dashoffset:0;transition:stroke-dashoffset .2s .33s steps(3)}
+@keyframes pour{from{background-size:0 100%;box-shadow:inset 0 0 0 1px #c9c9ce}}
+@media(hover:hover){.bx.ok .in:hover:not(:focus){box-shadow:inset 0 0 0 1px #e08a8f}}
+.in:-webkit-autofill{-webkit-text-fill-color:#1d1d1f;transition:background-color 99999s,box-shadow .14s}
+@media(prefers-reduced-motion:reduce){.bx.ok .in:not(:focus){animation:none}.bx.ok path{transition:none}}
+/* появление при прокрутке. Картинка работы открывается из мягких пикселей (см. veil), текст плавно выходит снизу из прогрессивного размытия: верх уже резкий, низ ещё мягкий.
+   How I work движется покадрово, 15 кадров в секунду: линия доходит до этапа, этап встаёт на место, потом следующий */
+@property --pb{syntax:"<percentage>";inherits:true;initial-value:130%}
+@keyframes lift{from{opacity:0;translate:0 26px}}
+@keyframes line{from{translate:0 100%;clip-path:inset(0 0 100% 0)}to{translate:0 0;clip-path:inset(0 0 -15% 0)}}
+@keyframes rise{from{translate:0 90px}}
+.shot,figure{position:relative}.px{position:absolute;inset:0;width:100%;height:100%;z-index:4;border-radius:4px;pointer-events:none}
+@keyframes show{from{opacity:0}}
+@keyframes clear{from{--pb:-70%}}
+@keyframes reach{0%{clip-path:inset(-9px 100% -9px -9px)}25%{clip-path:inset(-9px 75% -9px -9px)}50%{clip-path:inset(-9px 50% -9px -9px)}75%{clip-path:inset(-9px 25% -9px -9px)}100%{clip-path:inset(-9px -9px -9px -9px)}}
+@keyframes sweep{from{clip-path:inset(-9px 100% -9px -9px)}to{clip-path:inset(-9px -9px -9px -9px)}}
+[data-rv=wait]:not(.work),.work[data-rv=wait] .say{opacity:0}
+:root{--m:24px}@media(max-width:860px){:root{--m:16px}}
+[data-rv=in]{--d:calc(var(--i,0)*110ms)}
+h2[data-rv=in]{animation:line .9s var(--d) cubic-bezier(.22,1,.36,1) backwards}
+form>[data-rv=in],.lead[data-rv=in]{animation:lift .9s var(--d) cubic-bezier(.22,1,.36,1) backwards}
+:is(.work[data-rv=in] .say,.stage[data-rv=in],figure[data-rv=in]){position:relative;animation:rise 1.3s var(--d) cubic-bezier(.2,.75,.2,1) backwards,show .7s var(--d) cubic-bezier(.4,0,.4,1) backwards,clear 1.3s var(--d) cubic-bezier(.35,.1,.3,1) backwards}
+.work[data-rv=in] .say{--d:calc(var(--i,0)*110ms + 60ms);background:#fff;box-shadow:0 0 0 var(--m) #fff}
+figure[data-rv=in]{--d:calc(var(--i,0)*70ms);background:#fff;box-shadow:0 0 0 var(--m) #fff;animation-duration:.65s,.28s,.65s}
+:is(.work[data-rv=in] .say,.stage[data-rv=in],figure[data-rv=in])::before,:is(.work[data-rv=in] .say,.stage[data-rv=in],figure[data-rv=in])::after{content:"";position:absolute;inset:calc(var(--m)*-1);z-index:3;pointer-events:none;-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);-webkit-mask-image:linear-gradient(#0000 var(--pb),#000 calc(var(--pb) + 45%));mask-image:linear-gradient(#0000 var(--pb),#000 calc(var(--pb) + 45%))}
+:is(.work[data-rv=in] .say,.stage[data-rv=in],figure[data-rv=in])::after{-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px);-webkit-mask-image:linear-gradient(#0000 calc(var(--pb) + 20%),#000 calc(var(--pb) + 75%));mask-image:linear-gradient(#0000 calc(var(--pb) + 20%),#000 calc(var(--pb) + 75%))}
+.steps{--hand:linear(0.430 0% 10%,0.740 10% 20%,0.910 20% 30%,0.990 30% 40%,1.020 40% 50%,1.024 50% 60%,1.018 60% 70%,1.012 70% 80%,1.006 80% 90%,1.000 90% 100%);--draw:linear(0.074 0.00% 16.67%,0.259 16.67% 33.33%,0.500 33.33% 50.00%,0.741 50.00% 66.67%,0.926 66.67% 83.33%,1.000 83.33% 100.00%)}
+.steps[data-rv=in]{animation:reach 1.133s var(--draw) backwards}
+.steps li[data-rv=in]{--d:calc(67ms + var(--i,0)*267ms)}
+.steps li[data-rv=in]>*{animation:lift .667s var(--d) var(--hand) backwards}.steps li[data-rv=in]>p{animation-delay:calc(var(--d) + 133ms)}
+@media(max-width:980px){.steps[data-rv=in]{animation:none}.steps li[data-rv=in]{--d:calc(var(--i,0)*267ms);animation:sweep .533s var(--d) var(--draw) backwards}.steps li[data-rv=in]>h3{animation-delay:calc(var(--d) + 133ms)}.steps li[data-rv=in]>p{animation-delay:calc(var(--d) + 267ms)}}
+@media(prefers-reduced-motion:no-preference){.hi1{animation:line .7s .05s cubic-bezier(.22,1,.36,1) backwards}.hi2{animation:lift .6s .2s cubic-bezier(.22,1,.36,1) backwards}.hi3{animation:lift .6s .3s cubic-bezier(.22,1,.36,1) backwards}}
+@media print{[data-rv]{opacity:1!important}}
+</style>
+<script type="module" src="/site.js?v=383c0e1760"></script>
+</head>
+<body><div id="root" data-page="Canvas"><div style="font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', Inter, 'Helvetica Neue', Arial, sans-serif; font-size: 17px; line-height: 1.5; color: #1d1d1f; background: #fff; overflow-x: clip"><header class="bar" data-now="work"><div class="gl"></div><div class="bi"> <a class="lg" href="/" aria-label="viovaniy, home">viovaniy</a> <nav class="nv" aria-label="Main"><a href="/#work" data-go="work">Work</a><a href="/#how" data-go="how">Process</a><span class="off">Presets<small>soon</small></span><u></u></nav> <a class="btn ink cta" href="/request" data-go="request"><span class="t">Contact</span></a> </div></header> <main style="max-width: 1240px; margin: 0 auto; padding-left: 20px; padding-right: 20px; box-sizing: border-box; padding-top: 72px"> <h1 style="margin: 0; font-size: clamp(44px, 6vw, 84px); line-height: 1; font-weight: 500; letter-spacing: -0.035em">Canvas Flow</h1> <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px 48px; margin-top: 20px; margin-bottom: 40px"> <p style="margin: 0; flex: 1 1 320px; max-width: 32em; font-size: 19px; color: #6e6e73; text-wrap: balance">A product film about Canvas Flow in ChatGPT, where one chat grows into a canvas of connected ideas.</p> <dl style="margin: 0; display: flex; flex-wrap: wrap; gap: 16px 40px"><div style="display: flex; flex-direction: column"><dt style="color: #6e6e73">Type</dt><dd style="margin: 0">Product film</dd></div><div style="display: flex; flex-direction: column"><dt style="color: #6e6e73">Length</dt><dd style="margin: 0">28 seconds</dd></div><div style="display: flex; flex-direction: column"><dt style="color: #6e6e73">Format</dt><dd style="margin: 0">1920 × 1080</dd></div></dl> </div> <div class="pl" role="group" aria-label="Canvas Flow product film"> <video src="/assets/canvas-flow.mp4" poster="/assets/canvas-flow-poster.jpg" loop muted playsinline preload="metadata" aria-label="Canvas Flow product film: a designer presents a canvas with connected cards on a big screen"></video> <canvas class="cu" aria-hidden="true"></canvas> <div class="br"> <button type="button" class="bt" data-do="play" aria-label="Play"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M8 4.8v14.4L19.2 12z"></path></svg></button> <span class="tm">0:00 / 0:28</span> <input class="sk" type="range" min="0" max="25" step="0.05" aria-label="Seek"/> <button type="button" class="bt" data-do="sound" aria-label="Turn sound on"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.2L12 18.5v-13L7.2 9.5z"></path><path d="M16 9.7l4.6 4.6M20.6 9.7L16 14.3"></path></svg></button> <button type="button" class="bt" data-do="full" aria-label="Full screen"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 9.5v-5h5M14.5 4.5h5v5M19.5 14.5v5h-5M9.5 19.5h-5v-5"></path></svg></button> </div> </div> <section class="part"> <div class="pair"> <h2 style="margin: 0; font-size: clamp(30px, 3.33vw, 48px); line-height: 1.08; font-weight: 500; letter-spacing: -0.035em; text-wrap: balance">The task</h2> <p class="lead">Show how a ChatGPT conversation can grow into a canvas, where a brief, references and files connect to each other and lead to a finished product.</p> </div> </section> <section class="part"> <h2 style="margin: 0; font-size: clamp(30px, 3.33vw, 48px); line-height: 1.08; font-weight: 500; letter-spacing: -0.035em; text-wrap: balance">Frame by frame</h2> <div class="frames"> <figure><img src="/assets/canvas-flow-03.jpg" alt="A chat window on a laptop with mountains behind it" width="1280" height="720"/><figcaption>It starts as a normal chat</figcaption></figure> <figure><img src="/assets/canvas-flow-11.jpg" alt="A prompt card with clothes floating around it" width="1280" height="720"/><figcaption>One question brings up the options</figcaption></figure> <figure><img src="/assets/canvas-flow-14.jpg" alt="Connected cards: a brief, a reasoning engine and outputs" width="1280" height="720"/><figcaption>The brief turns into a canvas</figcaption></figure> <figure><img src="/assets/canvas-flow-19.jpg" alt="Three people on a sofa reacting to a presentation" width="1280" height="720"/><figcaption>Then the team has its say</figcaption></figure> <figure><img src="/assets/canvas-flow-23.jpg" alt="A hand placing a picture on the canvas" width="1280" height="720"/><figcaption>A new print, added by hand</figcaption></figure> <figure><img src="/assets/canvas-flow-25.jpg" alt="A store page with a black hoodie" width="1280" height="720"/><figcaption>The hoodie goes on sale</figcaption></figure> </div> </section> <section class="part"> <div class="pair"> <h2 style="margin: 0; font-size: clamp(30px, 3.33vw, 48px); line-height: 1.08; font-weight: 500; letter-spacing: -0.035em; text-wrap: balance">The result</h2> <p class="lead">You follow one idea from the first question to a hoodie in an online store. By the end it’s clear how the canvas works, and nobody had to explain it.</p> </div> </section> <section style="padding-top: 56px; padding-bottom: 104px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 28px"> <h2 style="margin: 0; font-size: clamp(30px, 3.33vw, 48px); line-height: 1.08; font-weight: 500; letter-spacing: -0.035em; text-wrap: balance">Have a product to show?</h2> <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 10px"><a href="/request" class="btn ink"><span class="t">Discuss a project</span></a><a href="/#work" class="btn soft"><span class="t">All work</span></a></div> </section> </main> <footer style="max-width: 1240px; margin: 0 auto; padding-left: 20px; padding-right: 20px; box-sizing: border-box; padding-top: 24px; padding-bottom: 32px; display: flex; flex-wrap: wrap; justify-content: space-between; column-gap: 24px; color: #6e6e73"> <span style="padding: 10px 0">Viovaniy</span> <span style="display: flex; gap: 24px"><a href="https://t.me/designmevova" style="text-decoration: none; padding: 10px 0">Telegram</a><a href="https://www.instagram.com/viovaniy/" style="text-decoration: none; padding: 10px 0">Instagram</a><a href="https://whop.com/viovaniy/" style="text-decoration: none; padding: 10px 0">Whop</a></span> </footer> </div></div></body>
+</html>

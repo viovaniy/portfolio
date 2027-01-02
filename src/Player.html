@@ -22,12 +22,12 @@
 @media(prefers-reduced-motion:reduce){.br,.bt,.sk::-webkit-slider-thumb{transition:none;transform:none}}
 </style>
 <template>
-<div ref="{{ box }}" class="{{ cls }}" role="group" aria-label="Fliq launch film">
-<video ref="{{ vid }}" src="/assets/fliq.mp4" poster="/assets/fliq-poster.jpg" loop muted playsinline preload="metadata" aria-label="Fliq launch film: an orange can on a desk inside the product interface"></video>
+<div ref="{{ box }}" class="{{ cls }}" role="group" aria-label="{{ filmName }}">
+<video ref="{{ vid }}" src="{{ film }}" poster="{{ poster }}" loop muted playsinline preload="metadata" aria-label="{{ filmText }}"></video>
 <canvas ref="{{ cur }}" class="cu" aria-hidden="true"></canvas>
 <div class="br">
 <button type="button" class="bt" data-do="play" aria-label="{{ playName }}"><sc-if value="{{ on }}"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M7 5h3.4v14H7zM13.6 5H17v14h-3.4z"></path></svg></sc-if><sc-if value="{{ noon }}"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M8 4.8v14.4L19.2 12z"></path></svg></sc-if></button>
-<span class="tm" ref="{{ clock }}">0:00 / 0:25</span>
+<span class="tm" ref="{{ clock }}">0:00 / {{ length }}</span>
 <input ref="{{ seek }}" class="sk" type="range" min="0" max="25" step="0.05" aria-label="Seek">
 <button type="button" class="bt" data-do="sound" aria-label="{{ soundName }}"><sc-if value="{{ loud }}"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.2L12 18.5v-13L7.2 9.5z"></path><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"></path></svg></sc-if><sc-if value="{{ noloud }}"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.2L12 18.5v-13L7.2 9.5z"></path><path d="M16 9.7l4.6 4.6M20.6 9.7L16 14.3"></path></svg></sc-if></button>
 <sc-if value="{{ canFull }}"><button type="button" class="bt" data-do="full" aria-label="{{ fullName }}"><sc-if value="{{ small }}"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 9.5v-5h5M14.5 4.5h5v5M19.5 14.5v5h-5M9.5 19.5h-5v-5"></path></svg></sc-if><sc-if value="{{ nosmall }}"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 4.5v5h-5M19.5 9.5h-5v-5M14.5 19.5v-5h5M4.5 14.5h5v5"></path></svg></sc-if></button></sc-if>
@@ -36,6 +36,10 @@
 </template>
 <script>
 class Player extends Component {
+  FILMS = {
+    fliq: { film: '/assets/fliq.mp4', poster: '/assets/fliq-poster.jpg', length: '0:25', filmName: 'Fliq launch film', filmText: 'Fliq launch film: an orange can on a desk inside the product interface' },
+    canvas: { film: '/assets/canvas-flow.mp4', poster: '/assets/canvas-flow-poster.jpg', length: '0:28', filmName: 'Canvas Flow product film', filmText: 'Canvas Flow product film: a designer presents a canvas with connected cards on a big screen' }
+  };
   state = { on: false, loud: false, full: false, up: false, idle: false, canFull: true, fresh: true, touch: false };
   cur = (el) => { this.cu = el; }; box = (el) => { this.root = el; }; vid = (el) => { this.v = el; }; seek = (el) => { this.bar = el; }; clock = (el) => { this.time = el; };
   componentDidMount() {
@@ -45,7 +49,7 @@ class Player extends Component {
     this.calm = window.matchMedia('(prefers-reduced-motion: reduce)');
     this.touchy = !window.matchMedia('(hover: hover)').matches;
     this.setState({ touch: this.touchy, up: false, canFull: !!(document.fullscreenEnabled || v.webkitEnterFullscreen) });
-    on(v, 'play', () => { this.setState({ on: true, fresh: false }); this.tick(); }); on(v, 'pause', () => { if (!this.drag) this.setState({ on: false }); if (this.held || this.touchy) this.show(); });
+    on(v, 'play', () => { document.querySelectorAll('.pl video').forEach((o) => { if (o !== v) o.pause(); }); this.setState({ on: true, fresh: false }); this.tick(); }); on(v, 'pause', () => { if (!this.drag) this.setState({ on: false }); if (this.held || this.touchy) this.show(); });
     on(v, 'loadedmetadata', this.ready); on(v, 'timeupdate', () => this.paint()); on(v, 'seeked', () => { if (this.next != null) { const t = this.next; this.next = null; v.currentTime = t; } });
     // над роликом курсор плавно превращается в розовый значок: нажатие запускает, второе ставит на паузу
     const aim = (e) => { if (e.pointerType !== 'mouse') return; this.aim = e.target === v; this.move(e); if (this.aim) this.live(); if (!this.state.fresh) this.show(); };
@@ -126,7 +130,7 @@ class Player extends Component {
   }
   renderVals() {
     const s = this.state;
-    return { cur: this.cur, box: this.box, vid: this.vid, seek: this.seek, clock: this.clock, cls: 'pl' + (s.up ? ' up' : '') + (s.idle ? ' idle' : '') + (s.touch && !s.on ? ' wait' : ''), on: s.on, noon: !s.on, loud: s.loud, noloud: !s.loud, small: !s.full, nosmall: s.full, canFull: s.canFull, playName: s.on ? 'Pause' : 'Play', soundName: s.loud ? 'Mute' : 'Turn sound on', fullName: s.full ? 'Exit full screen' : 'Full screen' };
+    return { ...this.FILMS[this.props?.film || 'fliq'], cur: this.cur, box: this.box, vid: this.vid, seek: this.seek, clock: this.clock, cls: 'pl' + (s.up ? ' up' : '') + (s.idle ? ' idle' : '') + (s.touch && !s.on ? ' wait' : ''), on: s.on, noon: !s.on, loud: s.loud, noloud: !s.loud, small: !s.full, nosmall: s.full, canFull: s.canFull, playName: s.on ? 'Pause' : 'Play', soundName: s.loud ? 'Mute' : 'Turn sound on', fullName: s.full ? 'Exit full screen' : 'Full screen' };
   }
 }
 </script>
