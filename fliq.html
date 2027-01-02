@@ -139,11 +139,11 @@ form>[data-rv=in],.lead[data-rv=in]{animation:lift .9s var(--d) cubic-bezier(.22
 figure[data-rv=in]{--d:calc(var(--i,0)*70ms);background:#fff;box-shadow:0 0 0 var(--m) #fff;animation-duration:.65s,.28s,.65s}
 :is(.work[data-rv=in] .say,.stage[data-rv=in],figure[data-rv=in])::before,:is(.work[data-rv=in] .say,.stage[data-rv=in],figure[data-rv=in])::after{content:"";position:absolute;inset:calc(var(--m)*-1);z-index:3;pointer-events:none;-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);-webkit-mask-image:linear-gradient(#0000 var(--pb),#000 calc(var(--pb) + 45%));mask-image:linear-gradient(#0000 var(--pb),#000 calc(var(--pb) + 45%))}
 :is(.work[data-rv=in] .say,.stage[data-rv=in],figure[data-rv=in])::after{-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px);-webkit-mask-image:linear-gradient(#0000 calc(var(--pb) + 20%),#000 calc(var(--pb) + 75%));mask-image:linear-gradient(#0000 calc(var(--pb) + 20%),#000 calc(var(--pb) + 75%))}
-.steps{--hand:linear(0.000 0.00% 7.14%,0.355 7.14% 14.29%,0.618 14.29% 21.43%,0.797 21.43% 28.57%,0.910 28.57% 35.71%,0.975 35.71% 42.86%,1.008 42.86% 50.00%,1.022 50.00% 57.14%,1.024 57.14% 64.29%,1.022 64.29% 71.43%,1.017 71.43% 78.57%,1.012 78.57% 85.71%,1.008 85.71% 92.86%,1.000 92.86% 100.00%);--draw:linear(0.074 0.00% 16.67%,0.259 16.67% 33.33%,0.500 33.33% 50.00%,0.741 50.00% 66.67%,0.926 66.67% 83.33%,1.000 83.33% 100.00%)}
-.steps[data-rv=in]{animation:reach 1.6s var(--draw) backwards}
-.steps li[data-rv=in]{--d:calc(120ms + var(--i,0)*400ms)}
-.steps li[data-rv=in]>*{animation:lift .933s var(--d) var(--hand) backwards}.steps li[data-rv=in]>p{animation-delay:calc(var(--d) + 200ms)}
-@media(max-width:980px){.steps[data-rv=in]{animation:none}.steps li[data-rv=in]{--d:calc(var(--i,0)*400ms);animation:sweep .8s var(--d) var(--draw) backwards}.steps li[data-rv=in]>h3{animation-delay:calc(var(--d) + 200ms)}.steps li[data-rv=in]>p{animation-delay:calc(var(--d) + 400ms)}}
+.steps{--hand:linear(0.430 0% 10%,0.740 10% 20%,0.910 20% 30%,0.990 30% 40%,1.020 40% 50%,1.024 50% 60%,1.018 60% 70%,1.012 70% 80%,1.006 80% 90%,1.000 90% 100%);--draw:linear(0.074 0.00% 16.67%,0.259 16.67% 33.33%,0.500 33.33% 50.00%,0.741 50.00% 66.67%,0.926 66.67% 83.33%,1.000 83.33% 100.00%)}
+.steps[data-rv=in]{animation:reach 1.133s var(--draw) backwards}
+.steps li[data-rv=in]{--d:calc(67ms + var(--i,0)*267ms)}
+.steps li[data-rv=in]>*{animation:lift .667s var(--d) var(--hand) backwards}.steps li[data-rv=in]>p{animation-delay:calc(var(--d) + 133ms)}
+@media(max-width:980px){.steps[data-rv=in]{animation:none}.steps li[data-rv=in]{--d:calc(var(--i,0)*267ms);animation:sweep .533s var(--d) var(--draw) backwards}.steps li[data-rv=in]>h3{animation-delay:calc(var(--d) + 133ms)}.steps li[data-rv=in]>p{animation-delay:calc(var(--d) + 267ms)}}
 @media(prefers-reduced-motion:no-preference){.hi1{animation:line .7s .05s cubic-bezier(.22,1,.36,1) backwards}.hi2{animation:lift .6s .2s cubic-bezier(.22,1,.36,1) backwards}.hi3{animation:lift .6s .3s cubic-bezier(.22,1,.36,1) backwards}}
 @media print{[data-rv]{opacity:1!important}}
 </style>
